@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>M.A.ABIR'S MASTERFRAME</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: tabs on top, then a form on the left and a live A4 sheet on the right (stacked on phones).
+   The sheet is always white paper in green and light green; only the app around it follows the theme. */
+:root {
+  --bg: #f1f5f3;
+  --desk: #dfe8e3;
+  --panel: #ffffff;
+  --fg: #14201a;
+  --muted: #55675d;
+  --line: #d3ddd7;
+  --field: #fafcfb;
+  --accent: #14663f;
+  --accent-fg: #ffffff;
+  --danger: #a3341f;
+  --brand: #0a4a2a;
+  --deep: #0a4a2a;
+
+  --s-paper: #ffffff;
+  --s-ink: #18261f;
+  --s-green: #14663f;
+  --s-lgreen: #84c19e;
+  --s-mute: #5f7168;
+  --s-line: #cfd9d3;
+  --s-dot: #8fa398;
+
+  --ui: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+  --serif: 'Libre Baskerville', 'Hind Siliguri', Georgia, serif;
+  --sans: 'Source Sans 3', 'Hind Siliguri', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 18px; }
+.brand { margin: 0 0 14px; font: 700 30px/1.2 var(--serif); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); text-wrap: balance; padding-bottom: 12px; border-bottom: 2px solid var(--brand); }
+@media (max-width: 520px) { .brand { font-size: 22px; } }
+.top h2 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.top p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.tab {
+  font: 600 15px/1.2 var(--ui);
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tab:hover { border-color: var(--accent); }
+.tab[aria-selected="true"], .tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+.btn {
+  font: 600 15px/1 var(--ui);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.deep { background: var(--deep); border-color: var(--deep-line, var(--deep)); color: #fff; }
+.btn.small { padding: 8px 12px; font-size: 13px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: minmax(300px, 390px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+.form { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 20px 20px; min-width: 0; }
+.sec { padding-top: 18px; }
+.sec:not([hidden]) ~ .sec:not([hidden]) { border-top: 1px solid var(--line); margin-top: 18px; }
+.sec h2 { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+.sec h2 small { font: 500 12px var(--sans); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.f + .f { margin-top: 12px; }
+.grid2 .f + .f { margin-top: 0; }
+.grid2 + .f, .f + .grid2, .grid2 + .grid2 { margin-top: 12px; }
+.f label { font-size: 13px; font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date] {
+  font: 400 15px/1.3 var(--ui);
+  color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 11px; width: 100%; min-width: 0;
+}
+input::placeholder { color: var(--muted); opacity: .65; }
+.row-inline { display: flex; gap: 8px; align-items: end; }
+.row-inline .f { flex: 1; margin: 0; }
+.hint { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.logo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.logo-row input[type=file] { font: 13px var(--ui); color: var(--muted); max-width: 100%; }
+
+.exp-list { display: flex; flex-direction: column; gap: 8px; }
+.exp-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) 134px; gap: 6px; align-items: center; }
+.exp-row .n { font: 600 13px var(--sans); color: var(--muted); text-align: right; }
+.exp-row input { padding: 8px; font-size: 14px; }
+
+.preview { min-width: 0; }
+@media (min-width: 901px) { .preview { position: sticky; top: 16px; } }
+.desk { background: var(--desk); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.stage { position: relative; width: 100%; }
+.after { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 14px; }
+.status { color: var(--muted); font-size: 14px; min-height: 1.5em; }
+.status.err { color: var(--danger); }
+
+/* ---------- A4 sheet (794 x 1123 px) ---------- */
+.sheet {
+  position: absolute; left: 0; top: 0;
+  width: 794px; height: 1123px;
+  transform-origin: 0 0;
+  background: var(--s-paper);
+  color: var(--s-ink);
+  overflow: hidden;
+  box-shadow: 0 6px 28px rgba(8, 24, 16, .28);
+}
+.sheet * { box-sizing: border-box; }
+.wash {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(circle at 10% 9%, rgba(20, 102, 63, .10), rgba(20, 102, 63, 0) 40%),
+    radial-gradient(circle at 93% 90%, rgba(132, 193, 158, .22), rgba(132, 193, 158, 0) 44%),
+    radial-gradient(circle at 84% 16%, rgba(20, 102, 63, .05), rgba(20, 102, 63, 0) 30%),
+    radial-gradient(circle at 14% 80%, rgba(132, 193, 158, .10), rgba(132, 193, 158, 0) 30%);
+}
+.wm { position: absolute; left: 77px; top: 241px; width: 640px; height: 640px; opacity: .12; }
+.wm > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+.frame { position: absolute; left: 26px; top: 26px; right: 26px; bottom: 26px; border: 2px solid var(--s-green); }
+.frame2 { position: absolute; left: 33px; top: 33px; right: 33px; bottom: 33px; border: 1px solid var(--s-lgreen); }
+.content {
+  position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+  padding: 70px 72px 64px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s-head { text-align: center; }
+.s-uni { font: 700 20px/1.3 var(--serif); letter-spacing: .04em; text-transform: uppercase; color: var(--s-green); }
+.s-dept { margin-top: 6px; font: 600 15px/1.3 var(--sans); letter-spacing: .05em; color: var(--s-ink); }
+.s-rule { margin: 16px auto 0; width: 300px; height: 1px; background: var(--s-lgreen); position: relative; }
+.s-rule i { position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px; background: var(--s-lgreen); transform: rotate(45deg); }
+
+.s-title { text-align: center; }
+.s-assign { font: 700 38px/1.18 var(--serif); letter-spacing: .04em; text-transform: uppercase; color: var(--s-ink); }
+.s-exam { display: inline-block; margin-top: 16px; padding: 7px 24px; border: 1.5px solid var(--s-green); font: 600 14px/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--s-green); }
+.s-exam:empty { display: none; }
+
+.s-info { padding: 4px 8px; border-top: 1px solid var(--s-lgreen); border-bottom: 1px solid var(--s-lgreen); }
+.s-row { display: grid; gap: 24px; padding: 16px 0; text-align: center; }
+.s-row + .s-row { border-top: 1px solid var(--s-line); }
+.s-row.c-ct { grid-template-columns: 1.6fr .8fr; }
+.s-row .row { margin: 0; align-items: center; min-width: 0; }
+.s-row .lbl { text-align: center; }
+.s-row .val { width: 100%; text-align: center; font: 700 18px/1.3 var(--serif); border-bottom: 0; min-height: 26px; }
+.s-row .val.blank { border-bottom: 1px dotted var(--s-dot); }
+
+/* 4 (or 5) fields: left column flush left, right column flush right, open space between */
+.s-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 96px; row-gap: 18px; grid-auto-flow: column; grid-template-rows: repeat(2, auto); padding: 16px 0; }
+.s-grid.r3 { grid-template-rows: repeat(3, auto); row-gap: 14px; }
+.s-grid .row { min-width: 0; }
+.s-grid .row.l { align-items: flex-start; text-align: left; }
+.s-grid .row.r { align-items: flex-start; text-align: left; }
+.s-grid .val { width: 100%; font: 700 18px/1.3 var(--serif); min-height: 26px; border-bottom: 0; }
+.s-grid .val.blank { border-bottom: 1px dotted var(--s-dot); }
+.s-info .lbl { font-size: 12px; letter-spacing: .14em; }
+.s-people { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.project-people { display: block; }
+.project-people .card .body { display: grid; grid-template-columns: 275px 275px; justify-content: space-between; gap: 14px 0; padding: 14px 18px; }
+.project-people .member { display: grid; grid-template-columns: 1fr 112px; gap: 12px; min-width: 0; }
+.project-people .member .row + .row { margin-top: 0; }
+.project-people .member .val { font-size: 14px; min-height: 21px; }
+.project-people .member .lbl { font-size: 9px; }
+.project-people .card h3 { letter-spacing: .16em; }
+.card { border: 1px solid var(--s-green); display: flex; flex-direction: column; }
+.card h3 { margin: 0; background: var(--s-green); color: #fff; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; padding: 11px 16px; }
+.card .body { padding: 16px 16px 20px; flex: 1; }
+.card .row + .row { margin-top: 15px; }
+.row { display: flex; flex-direction: column; gap: 3px; }
+.lbl { font: 600 10px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--s-mute); }
+.val { min-height: 24px; font: 400 16px/1.35 var(--sans); color: var(--s-ink); border-bottom: 1px solid var(--s-line); padding-bottom: 2px; overflow-wrap: anywhere; }
+.val.blank { border-bottom: 1px dotted var(--s-dot); }
+
+.s-foot { text-align: center; }
+.s-foot .lbl { display: block; margin-bottom: 6px; }
+.s-foot .val { display: inline-block; min-width: 240px; text-align: center; font: 600 17px/1.35 var(--sans); }
+
+.idx { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid var(--s-green); }
+.idx th { background: var(--s-green); color: #fff; font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 12px 10px; text-align: left; }
+.idx th:first-child { text-align: center; }
+.idx td { height: 40px; padding: 5px 10px; border-top: 1px solid var(--s-line); border-right: 1px solid var(--s-line); font: 400 14px/1.25 var(--sans); overflow-wrap: anywhere; vertical-align: middle; }
+.idx td:last-child { border-right: 0; }
+.idx td.n { text-align: center; font-weight: 600; color: var(--s-green); }
+/* ---------- design switch ---------- */
+.designs { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+
+/* ---------- Designation-2: minimal official ---------- */
+.d2 .bar { position: absolute; left: 0; top: 0; width: 794px; height: 12px; background: #0a4a2a; }
+.d2 .edge { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; border: 1px solid #c5d1ca; }
+.d2 .content { padding: 72px 76px 68px; }
+.d2-head { text-align: center; }
+.d2-logo { height: 104px; margin-bottom: 16px; text-align: center; }
+.d2-logo img { display: inline-block; height: 104px; width: auto; max-width: 240px; }
+.d2-uni { font: 700 19px/1.35 var(--serif); text-transform: uppercase; letter-spacing: .03em; color: #0a4a2a; min-height: 26px; }
+.d2-dept { margin-top: 5px; font: 400 15px/1.35 var(--sans); color: #4c5a52; min-height: 20px; }
+.d2-title { text-align: center; }
+.d2-title h4 { margin: 0; font: 700 29px/1.25 var(--serif); text-transform: uppercase; letter-spacing: .12em; color: var(--s-ink); }
+.d2-title i { display: block; width: 56px; height: 3px; margin: 14px auto 0; background: #0a4a2a; }
+.d2-exam { margin-top: 10px; font: 600 14px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #4c5a52; }
+.d2-exam:empty { display: none; }
+.d2 .val { border-bottom: 0; padding: 0; min-height: 22px; }
+.d2 .val.blank { border-bottom: 1px dotted var(--s-dot); }
+.d2-info { border-top: 1.5px solid #0a4a2a; }
+.d2-line { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: start; padding: 10px 2px 11px; border-bottom: 1px solid #d9e1dc; }
+.d2-line .lbl { padding-top: 6px; }
+.d2-line .val { font: 600 17px/1.35 var(--sans); }
+.d2-people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.d2 h5 { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1.5px solid #0a4a2a; font: 600 12px/1.2 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #0a4a2a; }
+.d2-people .row + .row { margin-top: 11px; }
+.d2-to3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.d2-group { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.d2-group th { text-align: left; padding: 0 8px 6px; font: 600 10px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--s-mute); }
+.d2-group td { height: 29px; padding: 3px 8px; border-top: 1px solid #d9e1dc; vertical-align: middle; font: 400 14px/1.25 var(--sans); overflow-wrap: anywhere; }
+.d2-foot { text-align: center; }
+.d2-foot .lbl { display: block; margin-bottom: 4px; }
+.d2-foot .val { display: inline-block; min-width: 220px; font: 600 16px/1.35 var(--sans); }
+.d2.compact .content { padding-top: 56px; padding-bottom: 52px; }
+.d2.compact .d2-logo, .d2.compact .d2-logo img { height: 76px; }
+.d2.compact .d2-logo { margin-bottom: 10px; }
+.d2.compact .d2-title h4 { font-size: 24px; }
+.d2.compact .d2-title i { margin-top: 8px; }
+.d2.compact .d2-line { padding-top: 6px; padding-bottom: 7px; }
+.d2.compact .d2-line .val { font-size: 15px; }
+.d2.compact .d2-line .lbl { padding-top: 5px; }
+.d2.index .content { justify-content: flex-start; gap: 18px; }
+.d2 .idx { border: 0; border-bottom: 1.5px solid #0a4a2a; }
+.d2 .idx th { background: #eef3f0; color: #0a4a2a; border-top: 1.5px solid #0a4a2a; }
+.d2 .idx td { height: 34px; padding-top: 2px; padding-bottom: 2px; font-size: 12.5px; line-height: 1.2; border-right: 0; border-top: 1px solid #d9e1dc; }
+.d2.index .d2-line { padding-top: 5px; padding-bottom: 6px; }
+.d2.index .d2-line .val { font-size: 15px; }
+.d2.index .d2-line .lbl { padding-top: 5px; }
+/* ---------- deep green site theme ---------- */
+html { background: #06301d; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 8% -5%, rgba(63, 178, 122, .38), transparent 70%),
+    radial-gradient(800px 600px at 100% 18%, rgba(132, 226, 180, .20), transparent 70%),
+    linear-gradient(160deg, #0b4a2d 0%, #073a23 45%, #052a1a 100%);
+  color: #14201a;
+}
+.brand { text-align: center; color: #fff; border: 0; padding: 14px 0 0; margin-bottom: 6px; font-weight: 700; }
+.brand::after { content: ""; display: block; width: 72px; height: 3px; margin: 14px auto 0; border-radius: 3px; background: linear-gradient(90deg, #5fd09a, #c4f1da); }
+.top { justify-content: center; text-align: center; flex-direction: column; margin-bottom: 24px; color: #fff; }
+.top h2 { font-size: 20px; font-weight: 600; color: #d5f5e4; }
+.top p { color: #a9d3bd; margin: 6px auto 0; }
+.top .btn { margin-top: 6px; }
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 900px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .tabs { grid-template-columns: minmax(0, 1fr); } }
+.tabs .tab { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px; font-size: 14px; border-radius: 14px; color: #eafaf1; background: rgba(255,255,255,.08); border: 1px solid rgba(196,241,218,.22); transition: background .2s, transform .2s; }
+.tabs .tab:hover { background: rgba(255,255,255,.15); border-color: #7ddcab; transform: translateY(-2px); }
+.tabs .tab svg { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 10px; background: rgba(125,220,171,.18); color: #a8efcb; }
+.tabs .tab[aria-selected="true"] { background: linear-gradient(135deg, #ffffff, #dff6ea); color: #0a4a2a; border-color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
+.tabs .tab[aria-selected="true"] svg { background: linear-gradient(135deg, #14663f, #0a4a2a); color: #fff; }
+.designs { justify-content: center; margin: 0 0 24px; }
+.designs .tab { border-radius: 999px; padding: 9px 24px; color: #eafaf1; background: rgba(255,255,255,.08); border-color: rgba(196,241,218,.25); }
+.designs .tab[aria-pressed="true"] { background: linear-gradient(135deg, #7ddcab, #c4f1da); color: #06301d; border-color: #c4f1da; }
+.form, .desk { border: 1px solid rgba(255,255,255,.5); border-radius: 18px; box-shadow: 0 18px 44px rgba(0,0,0,.28); }
+.form { background: linear-gradient(180deg, #ffffff, #f4fbf7); }
+.desk { background: linear-gradient(160deg, #e6f5ed, #cfe9dc); }
+input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shadow: 0 0 0 3px rgba(20,102,63,.14); outline: none; }
+.btn { border-radius: 10px; }
+.btn:not(.ghost) { background: linear-gradient(135deg, #1d8254, #0a4a2a); border-color: #0a4a2a; color: #fff; }
+.after .btn:not(.ghost) { padding: 14px 24px; border: 1px solid rgba(196,241,218,.5); }
+.after .btn.deep { background: rgba(255,255,255,.1); }
+.status { color: #c4f1da; }
+.status.err { color: #ffc2b4; }
+:focus-visible { outline-color: #5fd09a; }
+.sec.logo-card { margin-top: 14px; padding: 16px; border-radius: 12px; border: 1.5px dashed #6fbf97; background: linear-gradient(135deg, #e9f8f0, #f8fdfa); }
+.sec.logo-card ~ .sec:not([hidden]) { border-top: 1px solid var(--line); }
+.logo-card .logo-row input[type=file] { width: 100%; }
+.members { display: flex; flex-direction: column; gap: 12px; }
+.members .grid2 { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .tabs .tab { transition: none; } }
+/* ---------- captions one size larger than the typed text ---------- */
+.sheet .s-info .lbl, .sheet .card .lbl, .sheet .d2 .lbl, .sheet.d2 .lbl, .sheet .s-foot .lbl { font: 700 16px/1.25 var(--sans); letter-spacing: .02em; color: #33473c; }
+.sheet .s-info .val, .sheet.d2 .d2-info .val { font: 400 15px/1.35 var(--sans); }
+.sheet .card .val, .sheet.d2 .val, .sheet .s-foot .val { font-size: 15px; font-weight: 400; }
+.sheet .card .row + .row { margin-top: 9px; }
+.sheet .card h3, .sheet.d2 h5 { font-size: 17px; letter-spacing: .08em; }
+.sheet .project-people .member { grid-template-columns: minmax(0, 1fr) 100px; }
+.sheet .project-people .member .lbl { font-size: 14px; letter-spacing: 0; white-space: nowrap; }
+.sheet .project-people .member .val { font-size: 13px; }
+.sheet .idx th, .sheet .d2-group th { font: 700 14px/1.2 var(--sans); letter-spacing: .02em; }
+.sheet .idx td, .sheet .d2-group td { font-size: 13px; }
+.sheet.d2 .d2-line { grid-template-columns: 190px minmax(0, 1fr); }
+.sheet.d2 .d2-line .lbl { padding-top: 1px; }
+.sheet.d2 .d2-people .row + .row { margin-top: 8px; }
+
+/* ---------- website link watermark ---------- */
+.site-mark { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font: 400 11px/1.2 var(--sans); letter-spacing: .04em; color: #7b8d83; }
+.sheet .content { padding-bottom: 66px; }
+.sheet.d2 .content { padding-bottom: 66px; }
+/* ---------- typed text one size larger ---------- */
+.sheet .s-info .val, .sheet.d2 .d2-info .val, .sheet .card .val, .sheet.d2 .val, .sheet .s-foot .val { font-size: 16px; }
+.sheet .project-people .member .val { font-size: 14px; }
+.sheet .idx td, .sheet .d2-group td { font-size: 14px; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <h1 class="brand">M.A.ABIR'S MASTERFRAME</h1>
+  <header class="top">
+    <div>
+      <h2>Cover Page &amp; Index Maker</h2>
+      <p>Choose a document type, fill in the form, check the A4 preview, then download your PDF.</p>
+    </div>
+    <button type="button" class="btn js-download" id="dl-top">Download PDF</button>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Document type">
+    <button type="button" class="tab" role="tab" data-tab="assignment" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span>Assignment Cover</span></button>
+    <button type="button" class="tab" role="tab" data-tab="lab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg><span>Lab Report Cover</span></button>
+    <button type="button" class="tab" role="tab" data-tab="index" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Lab Report Index</span></button>
+    <button type="button" class="tab" role="tab" data-tab="projectLab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg><span>Project Lab Report</span></button>
+    <button type="button" class="tab" role="tab" data-tab="proposal" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Project Proposal</span></button>
+  </div>
+
+  <div class="designs" role="group" aria-label="Choose a design">
+    <button type="button" class="tab design" data-design="1" aria-pressed="true">Designation-1</button>
+    <button type="button" class="tab design" data-design="2" aria-pressed="false">Designation-2</button>
+  </div>
+
+  <div class="app">
+    <form class="form" id="form" autocomplete="off" onsubmit="return false">
+      <div class="sec logo-card" data-docs="assignment lab index projectLab proposal">
+        <h2>Your Logo</h2>
+        <p class="hint" style="margin-bottom:0">Upload your institution's logo (PNG, JPG, WebP or SVG, up to 4 MB). Optional: without one, the cover has no logo.</p>
+        <div class="logo-row">
+          <input id="logoFile" type="file" aria-label="Upload logo" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <button type="button" class="btn ghost small" id="logoNone" hidden>Remove logo</button>
+        </div>
+      </div>
+
+      <div class="sec" data-docs="assignment lab index projectLab proposal">
+        <h2>Institution</h2>
+        <div class="f"><label for="i-uniName">University / institution name</label><input id="i-uniName" type="text" placeholder="e.g. Your University Name"></div>
+        <div class="f"><label for="i-deptName">Department name</label><input id="i-deptName" type="text" placeholder="e.g. Department of Computer Science"></div>
+      </div>
+
+      <div class="sec" data-docs="assignment">
+        <h2>Assignment</h2>
+        <div class="f"><label for="i-assignNo">Assignment number</label><input id="i-assignNo" type="text" placeholder="e.g. 01"></div>
+        <div class="f"><label for="i-assignName">Assignment title</label><input id="i-assignName" type="text" placeholder="Topic of the assignment"></div>
+        <div class="f"><label for="i-exam">Exam type (optional)</label><input id="i-exam" type="text" placeholder="e.g. Midterm &amp; Final"></div>
+      </div>
+
+      <div class="sec" data-docs="lab" hidden>
+        <h2>Experiment</h2>
+        <div class="f"><label for="i-expNo">Experiment number</label><input id="i-expNo" type="text" placeholder="e.g. 01"></div>
+        <div class="f"><label for="i-expName">Experiment name</label><input id="i-expName" type="text" placeholder="Name of the experiment"></div>
+      </div>
+
+      <div class="sec" data-docs="index" hidden>
+        <h2>Index</h2>
+        <p class="hint">Up to 12 entries. Empty ones stay as blank lines in the index.</p>
+        <div class="exp-list" id="expList"></div>
+      </div>
+
+      <div class="sec" data-docs="projectLab proposal" hidden>
+        <h2>Project Details</h2>
+        <div class="f"><label for="i-projectTitle">Project title</label><input id="i-projectTitle" type="text" placeholder="e.g. Supply Chain Traceability System"></div>
+        <div class="f" data-docs="proposal"><label for="i-projectSubtitle">Subtitle (optional)</label><input id="i-projectSubtitle" type="text" placeholder="e.g. A Database-Driven Approach"></div>
+      </div>
+
+      <div class="sec" data-docs="assignment lab index projectLab proposal">
+        <h2>Course</h2>
+        <div class="f"><label for="i-course">Course title</label><input id="i-course" type="text" placeholder="Course title"></div>
+        <div class="f"><label for="i-code">Course code</label><input id="i-code" type="text" placeholder="e.g. CS-101"></div>
+      </div>
+
+      <div class="sec" data-docs="assignment lab projectLab proposal">
+        <h2>Submitted To</h2>
+        <div class="f"><label for="i-toName">Instructor name</label><input id="i-toName" type="text" placeholder="Instructor's full name"></div>
+        <div class="f"><label for="i-toDesig">Designation</label><input id="i-toDesig" type="text" placeholder="e.g. Lecturer"></div>
+        <div class="f"><label for="i-toDept">Instructor department</label><input id="i-toDept" type="text" placeholder="e.g. Department of Business"></div>
+      </div>
+
+      <div class="sec" data-docs="assignment lab index">
+        <h2>Submitted By</h2>
+        <div class="f"><label for="i-byName">Your name</label><input id="i-byName" type="text" placeholder="Your full name"></div>
+        <div class="grid2">
+          <div class="f"><label for="i-byId">Student ID</label><input id="i-byId" type="text" placeholder="e.g. 2024001"></div>
+          <div class="f"><label for="i-section">Section</label><input id="i-section" type="text" placeholder="e.g. A"></div>
+        </div>
+        <div class="f" data-docs="assignment lab projectLab proposal"><label for="i-dept">Your department</label><input id="i-dept" type="text" placeholder="e.g. CSE"></div>
+      </div>
+
+      <div class="sec" data-docs="assignment lab projectLab proposal">
+        <h2>Submission Date</h2>
+        <div class="row-inline">
+          <div class="f"><label for="i-date">Date</label><input id="i-date" type="date"></div>
+          <button type="button" class="btn ghost small" id="today">Today</button>
+        </div>
+      </div>
+
+      <div class="sec" data-docs="projectLab proposal" hidden>
+        <h2>Group Members</h2>
+        <p class="hint">Enter the name and student ID of up to five members.</p>
+        <div class="members">
+          <div class="grid2"><div class="f"><label for="i-p1Name">Member 1 name</label><input id="i-p1Name" type="text" placeholder="Full name"></div><div class="f"><label for="i-p1Id">Student ID</label><input id="i-p1Id" type="text" placeholder="Student ID"></div></div>
+          <div class="grid2"><div class="f"><label for="i-p2Name">Member 2 name</label><input id="i-p2Name" type="text" placeholder="Full name"></div><div class="f"><label for="i-p2Id">Student ID</label><input id="i-p2Id" type="text" placeholder="Student ID"></div></div>
+          <div class="grid2"><div class="f"><label for="i-p3Name">Member 3 name</label><input id="i-p3Name" type="text" placeholder="Full name"></div><div class="f"><label for="i-p3Id">Student ID</label><input id="i-p3Id" type="text" placeholder="Student ID"></div></div>
+          <div class="grid2"><div class="f"><label for="i-p4Name">Member 4 name</label><input id="i-p4Name" type="text" placeholder="Full name"></div><div class="f"><label for="i-p4Id">Student ID</label><input id="i-p4Id" type="text" placeholder="Student ID"></div></div>
+          <div class="grid2"><div class="f"><label for="i-p5Name">Member 5 name</label><input id="i-p5Name" type="text" placeholder="Full name"></div><div class="f"><label for="i-p5Id">Student ID</label><input id="i-p5Id" type="text" placeholder="Student ID"></div></div>
+        </div>
+      </div>
+
+    </form>
+
+    <section class="preview" aria-label="Preview">
+      <div class="desk">
+        <div class="stage" id="stage"></div>
+      </div>
+      <div class="after">
+        <button type="button" class="btn js-download" id="dl-bottom">Download PDF</button>
+        <button type="button" class="btn deep" id="redo">Start over</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  var KEY = 'masterframe-v2', LOGO_KEY = 'masterframe-logo-v2';
+  /* Put your website address between the quotes, e.g. 'www.example.com'.
+     Left empty, the address the page is hosted at is used. */
+  var SITE_LINK = '';
+  function siteLink() {
+    if (SITE_LINK) return SITE_LINK;
+    if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)|claude/.test(location.hostname)) return '';
+    return (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, '');
+  }
+  var PAGE_W = 794, PAGE_H = 1123, N_EXP = 12;
+
+  var DOCS = {
+    assignment: { hash: 'assignment', file: 'Assignment-Cover' },
+    lab:        { hash: 'lab-report', file: 'Lab-Report-Cover' },
+    index:      { hash: 'lab-index',  file: 'Lab-Report-Index' },
+    projectLab: { hash: 'project-lab-report', file: 'Project-Lab-Report' },
+    proposal:   { hash: 'project-proposal', file: 'Project-Proposal' }
+  };
+  var current = 'assignment';
+  var logoData = '';      // logo the viewer uploaded
+
+  var fields = ['uniName', 'deptName', 'course', 'code', 'toName', 'toDesig', 'toDept', 'byName', 'byId', 'section', 'dept', 'date',
+                'assignNo', 'assignName', 'exam', 'expNo', 'expName', 'projectTitle', 'projectSubtitle',
+                'p1Name', 'p1Id', 'p2Name', 'p2Id', 'p3Name', 'p3Id', 'p4Name', 'p4Id', 'p5Name', 'p5Id'];
+  var n;
+  for (n = 1; n <= N_EXP; n++) { fields.push('e' + n); fields.push('d' + n); }
+
+  function $(id) { return document.getElementById(id); }
+  function pad(k) { return (k < 10 ? '0' : '') + k; }
+
+  /* ---------- sheet templates ---------- */
+  function row(label, f) { return '<div class="row"><span class="lbl">' + label + '</span><div class="val" data-f="' + f + '"></div></div>'; }
+  function gcell(label, f, side) { return '<div class="row ' + side + '"><span class="lbl">' + label + '</span><div class="val" data-f="' + f + '"></div></div>'; }
+  function head() {
+    return '<header class="s-head"><div class="s-uni" data-f="uniName"></div>' +
+      '<div class="s-dept" data-f="deptName"></div><div class="s-rule"><i></i></div></header>';
+  }
+  function title(text, withExam) {
+    return '<section class="s-title"><div class="s-assign">' + text + '</div>' +
+      (withExam ? '<div class="s-exam" data-f="exam"></div>' : '') + '</section>';
+  }
+  function card(t, rows) { return '<div class="card"><h3>' + t + '</h3><div class="body">' + rows + '</div></div>'; }
+  function people() {
+    return '<section class="s-people">' +
+      card('Submitted To', row('Name', 'toName') + row('Designation', 'toDesig') + row('Department', 'toDept')) +
+      card('Submitted By', row('Name', 'byName') + row('Student ID', 'byId') + row('Section', 'section') + row('Department', 'dept')) +
+      '</section>';
+  }
+  function projectPeople() {
+    var members = '', k;
+    for (k = 1; k <= 5; k++) {
+      members += '<div class="member"><div class="row"><span class="lbl">Member ' + k + ' — Name</span><div class="val" data-f="p' + k + 'Name"></div></div>' +
+        '<div class="row"><span class="lbl">Student ID</span><div class="val" data-f="p' + k + 'Id"></div></div></div>';
+    }
+    return '<section class="project-people"><div class="card"><h3>Submitted By — Project Group</h3><div class="body">' + members + '</div></div></section>';
+  }
+  function foot() { return '<footer class="s-foot"><span class="lbl">Submission Date</span><div class="val" data-f="date"></div></footer>'; }
+  function sheet(id, inner) {
+    return '<div class="sheet" id="sheet-' + id + '" data-sheet="' + id + '" hidden>' +
+      '<div class="wash"></div><div class="wm"></div><div class="frame"></div><div class="frame2"></div>' +
+      '<div class="content">' + inner + '</div></div>';
+  }
+  function indexTable() {
+    var rows = '', k;
+    for (k = 1; k <= N_EXP; k++) {
+      rows += '<tr><td class="n">' + pad(k) + '</td><td data-f="e' + k + '"></td><td data-f="d' + k + '"></td><td></td></tr>';
+    }
+    return '<table class="idx"><colgroup><col style="width:78px"><col><col style="width:128px"><col style="width:150px"></colgroup>' +
+      '<thead><tr><th>Exp. No.</th><th>Name of the Experiment</th><th>Date</th><th>Remarks</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  /* ---------- Designation-2 templates ---------- */
+  function head2() {
+    return '<header class="d2-head"><div class="d2-logo"></div><div class="d2-uni" data-f="uniName"></div>' +
+      '<div class="d2-dept" data-f="deptName"></div></header>';
+  }
+  function title2(text, withExam) {
+    return '<section class="d2-title"><h4>' + text + '</h4><i></i>' +
+      (withExam ? '<div class="d2-exam" data-f="exam"></div>' : '') + '</section>';
+  }
+  function info2(list) {
+    return '<section class="d2-info">' + list.map(function (x) {
+      return '<div class="d2-line"><span class="lbl">' + x[0] + '</span><div class="val" data-f="' + x[1] + '"></div></div>';
+    }).join('') + '</section>';
+  }
+  function people2() {
+    return '<section class="d2-people"><div><h5>Submitted To</h5>' + row('Name', 'toName') + row('Designation', 'toDesig') + row('Department', 'toDept') +
+      '</div><div><h5>Submitted By</h5>' + row('Name', 'byName') + row('Student ID', 'byId') + row('Section', 'section') + row('Department', 'dept') + '</div></section>';
+  }
+  function to2() {
+    return '<section><h5>Submitted To</h5><div class="d2-to3">' + row('Name', 'toName') + row('Designation', 'toDesig') + row('Department', 'toDept') + '</div></section>';
+  }
+  function group2() {
+    var rows = '', k;
+    for (k = 1; k <= 5; k++) rows += '<tr><td>' + pad(k) + '</td><td data-f="p' + k + 'Name"></td><td data-f="p' + k + 'Id"></td></tr>';
+    return '<section><h5>Submitted By — Project Group</h5><table class="d2-group"><colgroup><col style="width:54px"><col><col style="width:180px"></colgroup>' +
+      '<thead><tr><th>No.</th><th>Name</th><th>Student ID</th></tr></thead><tbody>' + rows + '</tbody></table></section>';
+  }
+  function foot2() { return '<footer class="d2-foot"><span class="lbl">Submission Date</span><div class="val" data-f="date"></div></footer>'; }
+  function sheet2(id, inner, extra) {
+    return '<div class="sheet d2 ' + (extra || '') + '" id="sheet-' + id + '-2" data-sheet="' + id + '-2" hidden>' +
+      '<div class="bar"></div><div class="edge"></div><div class="content">' + inner + '</div></div>';
+  }
+  function buildSheets2() {
+    var course = [['Course Title', 'course'], ['Course Code', 'code']];
+    return sheet2('assignment', head2() + title2('Assignment', true) +
+        info2([['Assignment No', 'assignNo'], ['Assignment Name', 'assignName']].concat(course)) + people2() + foot2()) +
+      sheet2('lab', head2() + title2('Lab Report') +
+        info2([['Experiment No', 'expNo'], ['Experiment Name', 'expName']].concat(course)) + people2() + foot2()) +
+      sheet2('index', head2() + title2('Lab Report Index') +
+        info2(course.concat([['Student Name', 'byName'], ['Student ID', 'byId'], ['Section', 'section']])) + indexTable(), 'compact index') +
+      sheet2('projectLab', head2() + title2('Project Lab Report') +
+        info2([['Project Title', 'projectTitle']].concat(course)) + to2() + group2() + foot2(), 'compact') +
+      sheet2('proposal', head2() + title2('Project Proposal') +
+        info2([['Project Title', 'projectTitle'], ['Project Subtitle', 'projectSubtitle']].concat(course)) + to2() + group2() + foot2(), 'compact');
+  }
+
+  function buildSheets() {
+    var courseRow = '<div class="s-row c-ct">' + row('Course Title', 'course') + row('Course Code', 'code') + '</div>';
+    $('stage').innerHTML =
+      sheet('assignment', head() + title('Assignment', true) +
+        '<section class="s-info"><div class="s-grid">' + gcell('Assignment No', 'assignNo', 'l') + gcell('Assignment Name', 'assignName', 'l') + gcell('Course Title', 'course', 'r') + gcell('Course Code', 'code', 'r') + '</div></section>' +
+        people() + foot()) +
+      sheet('lab', head() + title('Lab Report', false) +
+        '<section class="s-info"><div class="s-grid">' + gcell('Experiment No', 'expNo', 'l') + gcell('Experiment Name', 'expName', 'l') + gcell('Course Title', 'course', 'r') + gcell('Course Code', 'code', 'r') + '</div></section>' +
+        people() + foot()) +
+      sheet('index', head() + title('Lab Report Index', false) +
+        '<section class="s-info"><div class="s-grid r3">' + gcell('Student Name', 'byName', 'l') + gcell('Student ID', 'byId', 'l') + gcell('Section', 'section', 'l') + gcell('Course Title', 'course', 'r') + gcell('Course Code', 'code', 'r') + '</div></section>' +
+        indexTable()) +
+      sheet('projectLab', head() + title('Project Lab Report', false) +
+        '<section class="s-info"><div class="s-row">' + row('Project Title', 'projectTitle') + '</div>' + courseRow + '</section>' +
+        card('Submitted To', row('Name', 'toName') + row('Designation', 'toDesig') + row('Department', 'toDept')) + projectPeople() + foot()) +
+      sheet('proposal', head() + title('Project Proposal', false) +
+        '<section class="s-info"><div class="s-row">' + row('Project Title', 'projectTitle') + '</div>' +
+        '<div class="s-row">' + row('Project Subtitle', 'projectSubtitle') + '</div>' + courseRow + '</section>' +
+        card('Submitted To', row('Name', 'toName') + row('Designation', 'toDesig') + row('Department', 'toDept')) + projectPeople() + foot());
+    $('stage').insertAdjacentHTML('beforeend', buildSheets2());
+  }
+
+  function buildExpRows() {
+    var html = '', k;
+    for (k = 1; k <= N_EXP; k++) {
+      html += '<div class="exp-row"><span class="n">' + k + '</span>' +
+        '<input id="i-e' + k + '" type="text" placeholder="Experiment ' + k + '" aria-label="Experiment ' + k + ' name">' +
+        '<input id="i-d' + k + '" type="date" aria-label="Experiment ' + k + ' date"></div>';
+    }
+    $('expList').innerHTML = html;
+  }
+
+  /* ---------- rendering ---------- */
+  function fmtDate(v, short) {
+    if (!v) return '';
+    var p = v.split('-');
+    if (p.length !== 3) return v;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    try { return d.toLocaleDateString('en-GB', { day: 'numeric', month: short ? 'short' : 'long', year: 'numeric' }); }
+    catch (e) { return v; }
+  }
+  function setVal(el, text) {
+    el.textContent = text;
+    if (el.classList.contains('val')) el.classList.toggle('blank', !text.trim());
+  }
+  function render() {
+    fields.forEach(function (f) {
+      var inp = $('i-' + f);
+      if (!inp) return;
+      var v = inp.value, t;
+      if (f === 'date') t = fmtDate(v, false);
+      else if (/^d\d+$/.test(f)) t = fmtDate(v, true);
+      else t = v.trim();
+      document.querySelectorAll('[data-f="' + f + '"]').forEach(function (el) { setVal(el, t); });
+    });
+  }
+  /* html2canvas ignores object-fit, so size the image explicitly */
+  function sizeLogo(img, boxW, boxH) {
+    var k = Math.min(boxW / (img.naturalWidth || boxW), boxH / (img.naturalHeight || boxH));
+    var w = (img.naturalWidth || boxW) * k, h = (img.naturalHeight || boxH) * k;
+    img.style.width = w + 'px';
+    img.style.height = h + 'px';
+    if (img.parentNode && img.parentNode.classList.contains('wm')) img.style.margin = ((boxH - h) / 2) + 'px ' + ((boxW - w) / 2) + 'px';
+  }
+  function renderLogos() {
+    document.querySelectorAll('.wm, .d2-logo').forEach(function (box) {
+      var isWm = box.classList.contains('wm');
+      var small = box.closest('.compact');
+      box.hidden = !logoData;
+      if (!logoData) { box.replaceChildren(); return; }
+      var img = document.createElement('img');
+      img.alt = '';
+      img.onload = function () { sizeLogo(img, isWm ? 640 : 240, isWm ? 640 : (small ? 76 : 104)); };
+      img.src = logoData;
+      box.replaceChildren(img);
+    });
+    $('logoNone').hidden = !logoData;
+  }
+  function fit() {
+    var stage = $('stage');
+    var w = stage.clientWidth;
+    if (!w) return;
+    var s = Math.min(1, w / PAGE_W);
+    document.querySelectorAll('.sheet').forEach(function (sh) {
+      sh.style.transform = 'scale(' + s + ')';
+      sh.style.left = Math.max(0, (w - PAGE_W * s) / 2) + 'px';
+    });
+    stage.style.height = (PAGE_H * s) + 'px';
+  }
+
+  /* ---------- tabs ---------- */
+  var design = { assignment: 1, lab: 1, index: 1, projectLab: 1, proposal: 1 };
+  function sheetKey() { return current + (design[current] === 2 ? '-2' : ''); }
+  function showSheet() {
+    document.querySelectorAll('.sheet').forEach(function (s) { s.hidden = s.getAttribute('data-sheet') !== sheetKey(); });
+    document.querySelectorAll('.design').forEach(function (b) {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-design')) === design[current] ? 'true' : 'false');
+    });
+  }
+  function docFromHash() {
+    var h = (location.hash || '').replace('#', '');
+    for (var k in DOCS) if (DOCS[k].hash === h) return k;
+    return 'assignment';
+  }
+  function setDoc(id, updateHash) {
+    current = id;
+    showSheet();
+    document.querySelectorAll('.tab[data-tab]').forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-tab') === id ? 'true' : 'false'); });
+    document.querySelectorAll('[data-docs]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-docs').split(' ').indexOf(id) < 0;
+    });
+    if (updateHash) { try { history.replaceState(null, '', '#' + DOCS[id].hash); } catch (e) { location.hash = DOCS[id].hash; } }
+    say('');
+    fit();
+  }
+
+  /* ---------- storage ---------- */
+  function save() {
+    try {
+      localStorage.removeItem(KEY);
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      localStorage.removeItem(KEY); // purge text saved by older versions; every visit starts blank
+      var lg = localStorage.getItem(LOGO_KEY);
+      if (lg && lg.indexOf('data:') === 0) logoData = lg;
+    } catch (e) {}
+  }
+
+  /* ---------- download ---------- */
+  function say(msg, isErr) {
+    var el = $('status');
+    el.textContent = msg || '';
+    el.classList.toggle('err', !!isErr);
+  }
+  var busy = false;
+  function setBusy(b) {
+    busy = b;
+    document.querySelectorAll('.js-download').forEach(function (btn) { btn.disabled = b; });
+  }
+  function safeName(s) { return (s || '').replace(/[^A-Za-z0-9_-]+/g, '').slice(0, 40); }
+
+  async function download() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (!window.html2canvas || !window.jspdf) {
+        say('The PDF library did not load. Check your internet connection and reload the page.', true);
+        return;
+      }
+      var inClaude = !!(window.claude && window.claude.use);
+      var dl = null;
+      if (inClaude) {
+        try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+        if (!dl) {
+          say('File downloads are not available in this view.', true);
+          return;
+        }
+      }
+      say('Creating your PDF…');
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      var id = sheetKey();
+      var doc_ = current, variant = design[current];
+      var canvas = await window.html2canvas($('sheet-' + id), {
+        scale: 3,
+        backgroundColor: '#ffffff',
+        useCORS: true,
+        width: PAGE_W,
+        height: PAGE_H,
+        windowWidth: 1200,
+        scrollX: 0,
+        scrollY: 0,
+        onclone: function (doc) {
+          var s = doc.getElementById('sheet-' + id);
+          s.style.transform = 'none';
+          s.style.left = '0px';
+          s.style.top = '0px';
+          s.style.boxShadow = 'none';
+          var st = doc.getElementById('stage');
+          st.style.height = PAGE_H + 'px';
+          st.style.overflow = 'visible';
+        }
+      });
+      var jsPDF = window.jspdf.jsPDF;
+      var pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.97), 'JPEG', 0, 0, 210, 297);
+      var sid = safeName($('i-byId').value);
+      var filename = DOCS[doc_].file + '-Designation-' + variant + (sid ? '-' + sid : '') + '.pdf';
+      if (dl) {
+        await dl.save({ filename: filename, data: pdf.output('arraybuffer') });
+        say('PDF saved.');
+      } else {
+        pdf.save(filename);
+        say('PDF download started.');
+      }
+    } catch (e) {
+      if (e && e.code === 'declined') say('Download cancelled.');
+      else if (e && e.code === 'rate_limited') say('Please try again in a moment.', true);
+      else say('Could not create the PDF. Please try again.', true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function onLogo(ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) { say('That logo is larger than 4 MB. Choose a smaller file.', true); ev.target.value = ''; return; }
+    var r = new FileReader();
+    r.onload = function () {
+      logoData = String(r.result || '');
+      try { localStorage.setItem(LOGO_KEY, logoData); } catch (e) {}
+      renderLogos();
+      say('Logo added.');
+    };
+    r.onerror = function () { say('Could not read that logo.', true); };
+    r.readAsDataURL(file);
+  }
+
+  function init() {
+    buildSheets();
+    document.querySelectorAll('.sheet').forEach(function (sh) {
+      var m = document.createElement('div');
+      m.className = 'site-mark';
+      m.textContent = siteLink();
+      sh.appendChild(m);
+    });
+    buildExpRows();
+    load();
+
+    fields.forEach(function (f) {
+      $('i-' + f).addEventListener('input', function () { render(); save(); });
+    });
+    $('today').addEventListener('click', function () {
+      var d = new Date();
+      $('i-date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      render(); save();
+    });
+    $('redo').addEventListener('click', function () {
+      fields.forEach(function (f) { $('i-' + f).value = ''; });
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      render();
+      say('All fields cleared.');
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    $('logoFile').addEventListener('change', onLogo);
+    $('logoNone').addEventListener('click', function () {
+      logoData = '';
+      try { localStorage.removeItem(LOGO_KEY); } catch (e) {}
+      $('logoFile').value = '';
+      renderLogos();
+      say('Logo removed.');
+    });
+    document.querySelectorAll('.design').forEach(function (b) {
+      b.addEventListener('click', function () { design[current] = Number(b.getAttribute('data-design')); showSheet(); say(''); fit(); });
+    });
+    document.querySelectorAll('.tab[data-tab]').forEach(function (t) {
+      t.addEventListener('click', function () { setDoc(t.getAttribute('data-tab'), true); });
+    });
+    window.addEventListener('hashchange', function () { setDoc(docFromHash(), false); });
+
+    renderLogos();
+    render();
+    setDoc(docFromHash(), false);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
+    window.addEventListener('resize', fit);
+  }
+
+  init();
+})();
+</script>
+
+</body>
+</html>
