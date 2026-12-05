@@ -876,7 +876,9 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
     if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
     window.addEventListener('resize', fit);
   }
-
+document.querySelectorAll('.js-download').forEach(function (btn) {
+    btn.addEventListener('click', download);
+});
   init();
 })();
 </script>
