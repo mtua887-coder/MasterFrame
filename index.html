@@ -353,8 +353,8 @@ input::placeholder { color: var(--muted); opacity: .65; }
 .d2 .edge { position: absolute; left: 34px; top: 34px; right: 34px; bottom: 34px; border: 1px solid #c5d1ca; }
 .d2 .content { padding: 72px 76px 68px; }
 .d2-head { text-align: center; }
-.d2-logo { height: 104px; margin-bottom: 16px; text-align: center; }
-.d2-logo img { display: inline-block; height: 104px; width: auto; max-width: 240px; }
+.d2-logo { height: 130px; margin-bottom: 16px; text-align: center; }
+.d2-logo img { display: inline-block; height: 130px; width: auto; max-width: 280px; }
 .d2-uni { font: 700 19px/1.35 var(--serif); text-transform: uppercase; letter-spacing: .03em; color: #0a4a2a; min-height: 26px; }
 .d2-dept { margin-top: 5px; font: 400 15px/1.35 var(--sans); color: #4c5a52; min-height: 20px; }
 .d2-title { text-align: center; }
@@ -379,7 +379,7 @@ input::placeholder { color: var(--muted); opacity: .65; }
 .d2-foot .lbl { display: block; margin-bottom: 4px; }
 .d2-foot .val { display: inline-block; min-width: 220px; font: 600 16px/1.35 var(--sans); }
 .d2.compact .content { padding-top: 56px; padding-bottom: 52px; }
-.d2.compact .d2-logo, .d2.compact .d2-logo img { height: 76px; }
+.d2.compact .d2-logo, .d2.compact .d2-logo img { height: 92px; }
 .d2.compact .d2-logo { margin-bottom: 10px; }
 .d2.compact .d2-title h4 { font-size: 24px; }
 .d2.compact .d2-title i { margin-top: 8px; }
@@ -972,7 +972,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
       if (!logoData) { box.replaceChildren(); return; }
       var img = document.createElement('img');
       img.alt = '';
-      img.onload = function () { sizeLogo(img, isWm ? 640 : 240, isWm ? 640 : (small ? 76 : 104)); };
+      img.onload = function () { sizeLogo(img, isWm ? 640 : 280, isWm ? 640 : (small ? 92 : 130)); };
       img.src = logoData;
       box.replaceChildren(img);
     });
