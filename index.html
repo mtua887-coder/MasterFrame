@@ -754,7 +754,6 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
         <div class="stage" id="stage"></div>
       </div>
       <div class="after">
-        <button type="button" class="btn js-download" id="dl-bottom">Download PDF</button>
         <button type="button" class="btn deep" id="redo">Start over</button>
         <span class="status" id="status" role="status" aria-live="polite"></span>
       </div>
@@ -1044,12 +1043,67 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   }
   function safeName(s) { return (s || '').replace(/[^A-Za-z0-9_-]+/g, '').slice(0, 40); }
 
+  function loadScriptOnce(url) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      var settled = false;
+      var timeout = window.setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        script.remove();
+        reject(new Error('Script load timed out: ' + url));
+      }, 12000);
+      script.src = url;
+      script.async = true;
+      script.onload = function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        resolve();
+      };
+      script.onerror = function () {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        script.remove();
+        reject(new Error('Could not load: ' + url));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function ensurePdfLibraries() {
+    var html2canvasSources = [
+      'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+      'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+      'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+    ];
+    var jsPdfSources = [
+      'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+      'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+      'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
+    ];
+
+    if (!window.html2canvas) {
+      for (var i = 0; i < html2canvasSources.length && !window.html2canvas; i++) {
+        try { await loadScriptOnce(html2canvasSources[i]); } catch (e) {}
+      }
+    }
+    if (!(window.jspdf && window.jspdf.jsPDF)) {
+      for (var j = 0; j < jsPdfSources.length && !(window.jspdf && window.jspdf.jsPDF); j++) {
+        try { await loadScriptOnce(jsPdfSources[j]); } catch (e) {}
+      }
+    }
+    return !!(window.html2canvas && window.jspdf && window.jspdf.jsPDF);
+  }
+
   async function download() {
     if (busy) return;
     setBusy(true);
     try {
-      if (!window.html2canvas || !window.jspdf) {
-        say('The PDF library did not load. Check your internet connection and reload the page.', true);
+      say('Checking PDF tools…');
+      if (!(await ensurePdfLibraries())) {
+        say('PDF tools could not load. Please check your internet connection and try again.', true);
         return;
       }
       var inClaude = !!(window.claude && window.claude.use);
@@ -1123,6 +1177,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 
   function init() {
     buildSheets();
+    $('dl-top').addEventListener('click', download);
     document.querySelectorAll('.sheet').forEach(function (sh) {
       var m = document.createElement('div');
       m.className = 'site-mark';
