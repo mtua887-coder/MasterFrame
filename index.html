@@ -137,6 +137,8 @@
 .seo-content p, .seo-content li { color: #e0f0e6; }
 .seo-content strong { color: #ffffff; }
 
+/* ---------- let the watermark show through the middle boxes ---------- */
+.sheet:not(.d2) .s-info, .sheet:not(.d2) .card .body, .sheet:not(.d2) .idx tbody tr:nth-child(even) { background: transparent !important; }
 </style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,7 +282,7 @@ input::placeholder { color: var(--muted); opacity: .65; }
     radial-gradient(circle at 84% 16%, rgba(20, 102, 63, .05), rgba(20, 102, 63, 0) 30%),
     radial-gradient(circle at 14% 80%, rgba(132, 193, 158, .10), rgba(132, 193, 158, 0) 30%);
 }
-.wm { position: absolute; left: 77px; top: 241px; width: 640px; height: 640px; opacity: .12; }
+.wm { position: absolute; left: 117px; top: 182px; width: 560px; height: 560px; opacity: .14; }
 .wm > * { display: block; width: 100%; height: 100%; object-fit: contain; }
 .frame { position: absolute; left: 26px; top: 26px; right: 26px; bottom: 26px; border: 2px solid var(--s-green); }
 .frame2 { position: absolute; left: 33px; top: 33px; right: 33px; bottom: 33px; border: 1px solid var(--s-lgreen); }
@@ -972,7 +974,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
       if (!logoData) { box.replaceChildren(); return; }
       var img = document.createElement('img');
       img.alt = '';
-      img.onload = function () { sizeLogo(img, isWm ? 640 : 280, isWm ? 640 : (small ? 92 : 130)); };
+      img.onload = function () { sizeLogo(img, isWm ? 560 : 280, isWm ? 560 : (small ? 92 : 130)); };
       img.src = logoData;
       box.replaceChildren(img);
     });
@@ -1286,5 +1288,19 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 })();
 </script>
 
+<script>
+/* centre the watermark logo on the middle information box */
+(function () {
+  function place(sh) {
+    var wm = sh.querySelector('.wm'), box = sh.querySelector('.s-info, .d2-info');
+    if (!wm || !box || !box.offsetHeight) return;
+    var y = box.offsetHeight / 2, el = box;
+    while (el && el !== sh) { y += el.offsetTop; el = el.offsetParent; }
+    wm.style.top = (y - 280) + 'px';
+  }
+  var ro = new ResizeObserver(function () { document.querySelectorAll('.sheet').forEach(place); });
+  document.querySelectorAll('.sheet .content > *').forEach(function (e) { ro.observe(e); });
+})();
+</script>
 </body>
 </html>
