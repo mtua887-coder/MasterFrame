@@ -622,6 +622,14 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   .tabs .tab svg { width: 32px; height: 32px; }
 }
 
+/* ---------- headings 2 sizes above typed text (all designs) ---------- */
+.sheet .s-info .lbl, .sheet .card .lbl, .sheet.d2 .lbl, .sheet .s-foot .lbl { font-size: 18px !important; letter-spacing: .02em !important; }
+.sheet .card h3, .sheet.d2 h5 { font-size: 18px !important; letter-spacing: .05em !important; }
+.sheet .project-people .member .lbl { font-size: 16px !important; letter-spacing: 0 !important; }
+.sheet .idx th, .sheet .d2-group th { font-size: 16px !important; letter-spacing: 0 !important; }
+.sheet.d2 .d2-line { grid-template-columns: 210px minmax(0, 1fr); }
+.sheet .d2-info, .sheet.d2 .d2-line, .sheet.d2 .d2-people, .sheet.d2 .d2-group tr { background: transparent !important; }
+.sheet .idx tbody tr, .sheet .idx th:empty { background-color: transparent !important; }
 </style>
 <title>MASTERFRAME | Free Online Cover Page &amp; Index Maker</title>
 
@@ -886,7 +894,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   function foot2() { return '<footer class="d2-foot"><span class="lbl">Submission Date</span><div class="val" data-f="date"></div></footer>'; }
   function sheet2(id, inner, extra) {
     return '<div class="sheet d2 ' + (extra || '') + '" id="sheet-' + id + '-2" data-sheet="' + id + '-2" hidden>' +
-      '<div class="bar"></div><div class="edge"></div><div class="content">' + inner + '</div></div>';
+      '<div class="bar"></div><div class="edge"></div><div class="wm"></div><div class="content">' + inner + '</div></div>';
   }
   function buildSheets2() {
     var course = [['Course Title', 'course'], ['Course Code', 'code']];
@@ -1292,7 +1300,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 /* centre the watermark logo on the middle information box */
 (function () {
   function place(sh) {
-    var wm = sh.querySelector('.wm'), box = sh.querySelector('.s-info, .d2-info');
+    var wm = sh.querySelector('.wm'), box = sh.querySelector('.s-info, .d2-info, .idx');
     if (!wm || !box || !box.offsetHeight) return;
     var y = box.offsetHeight / 2, el = box;
     while (el && el !== sh) { y += el.offsetTop; el = el.offsetParent; }
