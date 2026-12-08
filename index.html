@@ -647,9 +647,119 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 <link rel="canonical" href="https://mtua887-coder.github.io/MasterFrame/">
 
 <meta property="og:type" content="website">
+<style>
+/* ---------- welcome screen, sign in ---------- */
+body:not(.signed) .wrap { display: none; }
+body.signed #welcome { display: none; }
+#welcome { max-width: 1100px; margin: 0 auto; padding: 18px 16px 48px; color: #fff; font-family: var(--sans); }
+.w-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.w-nav b { font: 700 18px/1.2 var(--serif); letter-spacing: .08em; }
+.w-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.w-btn { cursor: pointer; font: 600 15px/1 var(--sans); padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(196,241,218,.4); background: transparent; color: #fff; }
+.w-btn.gold { background: #e3c680; border-color: #e3c680; color: #1c2a20; }
+.w-hero { text-align: center; padding: 64px 0 40px; }
+.w-hero h1 { margin: 0 0 14px; font: 700 clamp(30px, 6vw, 56px)/1.15 var(--serif); }
+.w-hero h1 span { color: #e3c680; }
+.w-hero p { margin: 0 auto 28px; max-width: 54ch; color: #cbe8d8; }
+.w-hero .w-links { justify-content: center; }
+.w-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.w-card { cursor: pointer; text-align: left; font: inherit; color: #fff; padding: 20px; border-radius: 40px 40px 14px 14px; border: 1px solid rgba(227,198,128,.45); background: rgba(255,255,255,.07); }
+.w-card strong { display: block; font: 700 19px/1.3 var(--serif); margin-bottom: 6px; }
+.w-card small { color: #b9dcc9; font-size: 14px; }
+#login { border: 0; border-radius: 22px; padding: 28px; width: min(380px, 92vw); font-family: var(--sans); color: #14201a; }
+#login::backdrop { background: rgba(3,22,13,.72); }
+#login h2 { margin: 0 0 6px; font: 700 22px/1.3 var(--serif); }
+#login p { margin: 0 0 16px; font-size: 14px; color: #52665a; }
+#login input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #c5d1ca; border-radius: 10px; margin-bottom: 10px; }
+#login .w-btn { width: 100%; background: #0a4a2a; margin-top: 8px; }
+#login .w-btn.plain { background: transparent; color: #0a4a2a; border-color: #c5d1ca; }
+#loginErr { color: #b3261e; font-size: 13px; min-height: 18px; }
+.who { display: flex; justify-content: flex-end; align-items: center; gap: 10px; color: #d5f5e4; font-size: 13px; flex-wrap: wrap; }
+/* ---------- form left, preview right at every width ---------- */
+.app { grid-template-columns: minmax(0, 390px) minmax(0, 1fr) !important; }
+.preview { position: sticky; top: 12px; align-self: start; min-width: 0; }
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 8px !important; }
+  .form { padding-inline: 8px !important; }
+  .form .grid2, .form .exp-row, .form .row-inline { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+  .form input { min-width: 0; max-width: 100%; }
+  .desk { padding: 4px !important; }
+}
+/* ---------- Designation-3: arch and gold ---------- */
+.sheet.d3 { background: #fffdf8; }
+.sheet.d3 .bar { display: none; }
+.sheet.d3 .edge { left: 24px; right: 24px; top: 24px; bottom: 24px; border: 4px double #b8975a; }
+.sheet.d3 .content { padding: 44px 62px 66px; }
+.sheet.d3 .d2-head { text-align: center; background: #123c33; border: 0; border-bottom: 5px solid #d4b26a; border-radius: 90px 90px 12px 12px; padding: 18px 26px 14px; }
+.sheet.d3 .d2-head::after { display: none; }
+.sheet.d3 .d2-head .d2-logo { text-align: center; margin: 0 auto 10px; }
+.sheet.d3 .d2-head .d2-logo img { background: #fff; border-radius: 14px; }
+.sheet.d3 .d2-head .d2-uni { color: #fff; }
+.sheet.d3 .d2-head .d2-dept { color: #e8d7ac; }
+.sheet.d3 .d2-title { text-align: center; background: transparent; border: 0; border-top: 1px solid #b8975a; border-bottom: 1px solid #b8975a; padding: 12px 0; margin: 0; }
+.sheet.d3 .d2-title h4 { text-align: center; color: #123c33; }
+.sheet.d3 .d2-title i { display: none; }
+.sheet.d3 .d2-info { border: 1.5px solid #123c33; border-radius: 18px; padding: 4px 16px; }
+.sheet.d3 .d2-info .d2-line:last-child { border-bottom: 0; }
+.sheet.d3 h5 { background: #123c33; color: #f3e3b5; border: 0; border-radius: 999px; text-align: center; padding: 8px 12px; }
+.sheet.d3 .d2-foot .val { border-bottom: 2px solid #b8975a; }
+.sheet.d3 .idx th, .sheet.d3 .d2-group th { background: #f3ead2; color: #123c33; }
+.sheet.d3.compact .content { padding-top: 38px; }
+.sheet.d3.compact .d2-head { padding: 10px 20px 8px; border-radius: 60px 60px 10px 10px; }
+.sheet.d3.compact .d2-title { padding: 6px 0; }
+</style>
+<style>
+/* ---------- welcome screen: indigo to teal gradient, no gold ---------- */
+body:not(.signed) { background: linear-gradient(135deg, #1b1246 0%, #3b2a8c 38%, #1565a8 70%, #0e9c8f 100%) fixed; }
+#welcome .w-hero h1 span { background: linear-gradient(90deg, #7ee8fa, #c4a7ff, #ff9ecb); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#welcome .w-btn { border-color: rgba(255,255,255,.4); }
+#welcome .w-btn.gold { background: linear-gradient(135deg, #7ee8fa, #b794ff); border-color: transparent; color: #15103a; }
+#welcome .w-card { border-color: rgba(255,255,255,.28); background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.05)); }
+#welcome .w-hero p, #welcome .w-card small, #welcome #wSteps { color: #dbe6ff !important; }
+#login .w-btn:not(.plain) { background: linear-gradient(135deg, #3b2a8c, #1565a8); }
+#login .w-btn.plain { color: #3b2a8c; }
+</style>
+<style>
+/* ---------- welcome screen: layered greens ---------- */
+body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, transparent 65%), radial-gradient(800px 700px at 100% 35%, #8ee05f66, transparent 65%), radial-gradient(900px 600px at 25% 100%, #0f8a5f, transparent 70%), linear-gradient(155deg, #0e6b3c, #07442a 48%, #032014) fixed; }
+.w-name { margin-bottom: 18px; font: 700 clamp(22px, 4.5vw, 38px)/1.25 var(--serif); letter-spacing: .08em; background: linear-gradient(90deg, #e9ffd9, #8ff0b4, #c8f77a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#welcome .w-hero h1 span { background: linear-gradient(90deg, #b9f66f, #4ee59a) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+#welcome .w-btn { border-color: #8ff0b466; }
+#welcome .w-btn.gold { background: linear-gradient(135deg, #d4ff8a, #52e096); border-color: transparent; color: #06301d; }
+#welcome .w-card { border-color: #8ff0b455; background: linear-gradient(160deg, #4ee59a38, #ffffff0a 60%, #b9f66f1f); }
+</style>
 </head>
 <body>
+<div id="welcome">
+  <nav class="w-nav"><b>M.A.ABIR'S MASTERFRAME</b><div class="w-links">
+    <button type="button" class="w-btn" id="wHow">How it works</button>
+    <button type="button" class="w-btn gold js-login">Login</button></div></nav>
+  <header class="w-hero">
+    <div class="w-name">M.A.ABIR'S MASTERFRAME</div>
+    <h1>Your cover page,<br><span>framed properly.</span></h1>
+    <p>Assignment, lab report, index and project covers on a clean A4 page. Sign in with your Gmail to start.</p>
+    <div class="w-links"><button type="button" class="w-btn gold" data-go="assignment">Create Cover Page</button>
+    <button type="button" class="w-btn" id="wSee">See document types</button></div>
+  </header>
+  <div class="w-cards" id="wCards">
+    <button type="button" class="w-card" data-go="assignment"><strong>Assignment</strong><small>Create a cover</small></button>
+    <button type="button" class="w-card" data-go="lab"><strong>Lab Report</strong><small>Create a cover</small></button>
+    <button type="button" class="w-card" data-go="index"><strong>Lab Index</strong><small>Create an index</small></button>
+    <button type="button" class="w-card" data-go="projectLab"><strong>Project Report</strong><small>Create a cover</small></button>
+    <button type="button" class="w-card" data-go="proposal"><strong>Proposal</strong><small>Create a cover</small></button>
+  </div>
+  <p id="wSteps" style="text-align:center;color:#cbe8d8;margin-top:32px">1. Login with Gmail &nbsp; 2. Fill in the form &nbsp; 3. Download PDF</p>
+</div>
+<dialog id="login" aria-labelledby="loginTitle">
+  <h2 id="loginTitle">Login with Gmail</h2>
+  <p>Only @gmail.com accounts can create cover pages.</p>
+  <div id="gBtn"></div>
+  <form id="mailForm" novalidate><input id="mail" type="email" placeholder="yourname@gmail.com" aria-label="Gmail address" autocomplete="email"><button class="w-btn">Continue</button></form>
+  <div id="loginErr" role="alert"></div>
+  <button type="button" class="w-btn plain" id="loginClose">Cancel</button>
+</dialog>
 <div class="wrap">
+  <div class="who"><span id="whoMail"></span><button type="button" class="w-btn" id="logout">Logout</button></div>
   <h1 class="brand">M.A.ABIR'S MASTERFRAME</h1>
   <header class="top">
     <div>
@@ -670,6 +780,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   <div class="designs" role="group" aria-label="Choose a design">
     <button type="button" class="tab design" data-design="1" aria-pressed="true">Designation-1</button>
     <button type="button" class="tab design" data-design="2" aria-pressed="false">Designation-2</button>
+    <button type="button" class="tab design" data-design="3" aria-pressed="false">Designation-3</button>
   </div>
 
   <div class="app">
@@ -896,6 +1007,9 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
     return '<div class="sheet d2 ' + (extra || '') + '" id="sheet-' + id + '-2" data-sheet="' + id + '-2" hidden>' +
       '<div class="bar"></div><div class="edge"></div><div class="wm"></div><div class="content">' + inner + '</div></div>';
   }
+  function build3() {
+    return buildSheets2().replace(/class="sheet d2 /g, 'class="sheet d2 d3 ').replace(/-2"/g, '-3"');
+  }
   function buildSheets2() {
     var course = [['Course Title', 'course'], ['Course Code', 'code']];
     return sheet2('assignment', head2() + title2('Assignment', true) +
@@ -929,7 +1043,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
         '<section class="s-info"><div class="s-row">' + row('Project Title', 'projectTitle') + '</div>' +
         '<div class="s-row">' + row('Project Subtitle', 'projectSubtitle') + '</div>' + courseRow + '</section>' +
         card('Submitted To', row('Name', 'toName') + row('Designation', 'toDesig') + row('Department', 'toDept')) + projectPeople() + foot());
-    $('stage').insertAdjacentHTML('beforeend', buildSheets2());
+    $('stage').insertAdjacentHTML('beforeend', buildSheets2() + build3());
   }
 
   function buildExpRows() {
@@ -1001,8 +1115,8 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   }
 
   /* ---------- tabs ---------- */
-  var design = { assignment: 1, lab: 1, index: 1, projectLab: 1, proposal: 1 };
-  function sheetKey() { return current + (design[current] === 2 ? '-2' : ''); }
+  var design = { assignment: 3, lab: 3, index: 3, projectLab: 3, proposal: 3 };
+  function sheetKey() { return current + (design[current] > 1 ? '-' + design[current] : ''); }
   function showSheet() {
     document.querySelectorAll('.sheet').forEach(function (s) { s.hidden = s.getAttribute('data-sheet') !== sheetKey(); });
     document.querySelectorAll('.design').forEach(function (b) {
@@ -1308,6 +1422,58 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   }
   var ro = new ResizeObserver(function () { document.querySelectorAll('.sheet').forEach(place); });
   document.querySelectorAll('.sheet .content > *').forEach(function (e) { ro.observe(e); });
+})();
+</script>
+<script>
+/* Sign in. Paste a Google OAuth Client ID below to get verified Google sign-in;
+   while it is empty, the page only checks that the address ends in @gmail.com. */
+(function () {
+  var GOOGLE_CLIENT_ID = '';
+  var K = 'masterframe-user', pending = '';
+  function $(i) { return document.getElementById(i); }
+  function ok(m) { return /^[a-z0-9.+]+@gmail\.com$/i.test(m || ''); }
+  function enter(m) {
+    try { localStorage.setItem(K, m); } catch (e) {}
+    $('whoMail').textContent = m;
+    document.body.classList.add('signed');
+    if ($('login').open) $('login').close();
+    var t = pending && document.querySelector('.tab[data-tab="' + pending + '"]');
+    if (t) t.click();
+    window.dispatchEvent(new Event('resize'));
+    window.scrollTo(0, 0);
+  }
+  function ask() { $('loginErr').textContent = ''; $('login').showModal(); }
+  document.querySelectorAll('.js-login').forEach(function (b) { b.onclick = function () { pending = ''; ask(); }; });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { pending = b.getAttribute('data-go'); ask(); }; });
+  $('wSee').onclick = function () { $('wCards').scrollIntoView({ behavior: 'smooth' }); };
+  $('wHow').onclick = function () { $('wSteps').scrollIntoView({ behavior: 'smooth' }); };
+  $('loginClose').onclick = function () { $('login').close(); };
+  $('mailForm').onsubmit = function (e) {
+    e.preventDefault();
+    var m = $('mail').value.trim().toLowerCase();
+    if (ok(m)) enter(m); else $('loginErr').textContent = 'Enter a valid @gmail.com address.';
+  };
+  $('logout').onclick = function () {
+    try { localStorage.removeItem(K); } catch (e) {}
+    location.reload();
+  };
+  if (GOOGLE_CLIENT_ID) {
+    $('mailForm').hidden = true;
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.onload = function () {
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: function (r) {
+        var d = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        if (d.email_verified && ok(d.email)) enter(d.email); else $('loginErr').textContent = 'Please use a Gmail account.';
+      } });
+      google.accounts.id.renderButton($('gBtn'), { theme: 'outline', size: 'large' });
+    };
+    s.onerror = function () { $('loginErr').textContent = 'Google sign-in could not load.'; };
+    document.head.appendChild(s);
+  }
+  var saved = '';
+  try { saved = localStorage.getItem(K) || ''; } catch (e) {}
+  if (ok(saved)) enter(saved);
 })();
 </script>
 </body>
