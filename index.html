@@ -12,7 +12,7 @@
   background:
     radial-gradient(ellipse at 50% 0%, rgba(20,102,63,.075), transparent 48%),
     linear-gradient(135deg, rgba(20,102,63,.025), transparent 42%),
-    linear-gradient(315deg, rgba(190,155,91,.075), transparent 38%);
+    linear-gradient(315deg, rgba(63,138,102,.075), transparent 38%);
 }
 .sheet:not(.d2) .frame {
   left: 30px; top: 30px; right: 30px; bottom: 30px;
@@ -20,7 +20,7 @@
 }
 .sheet:not(.d2) .frame2 {
   left: 38px; top: 38px; right: 38px; bottom: 38px;
-  border: 1px solid #c5a66b;
+  border: 1px solid #6fae8c;
 }
 .sheet:not(.d2) .content { padding: 78px 78px 70px; }
 .sheet:not(.d2) .s-uni {
@@ -30,14 +30,14 @@
   margin-top: 8px; color: #53665b; letter-spacing: .09em; text-transform: uppercase;
 }
 .sheet:not(.d2) .s-rule {
-  width: 250px; margin-top: 19px; background: #c5a66b;
+  width: 250px; margin-top: 19px; background: #6fae8c;
 }
-.sheet:not(.d2) .s-rule i { background: #c5a66b; width: 9px; height: 9px; }
+.sheet:not(.d2) .s-rule i { background: #6fae8c; width: 9px; height: 9px; }
 .sheet:not(.d2) .s-assign {
   color: #173d2d; font-size: 36px; letter-spacing: .075em;
 }
 .sheet:not(.d2) .s-exam {
-  border-color: #b99a60; color: #765c2e; background: #fbf8f1;
+  border-color: #4f9273; color: #145238; background: #f1f8f4;
   border-radius: 2px; letter-spacing: .16em;
 }
 .sheet:not(.d2) .s-info {
@@ -63,16 +63,16 @@
 }
 .sheet:not(.d2) .card .body { background: rgba(250,252,250,.94); padding: 17px 18px 19px; }
 .sheet:not(.d2) .card .val { color: #1b3025; }
-.sheet:not(.d2) .s-foot .val { color: #173d2d; border-bottom: 1px solid #c5a66b; }
+.sheet:not(.d2) .s-foot .val { color: #173d2d; border-bottom: 1px solid #6fae8c; }
 .sheet:not(.d2) .idx { border: 1px solid #cbd8cf; }
 .sheet:not(.d2) .idx th { background: #164d36; letter-spacing: .09em; padding: 13px 10px; }
 .sheet:not(.d2) .idx td { border-color: #e0e7e1; }
 .sheet:not(.d2) .idx tbody tr:nth-child(even) { background: #f5f8f5; }
-.sheet:not(.d2) .idx td.n { color: #a17d40; }
+.sheet:not(.d2) .idx td.n { color: #2f7a57; }
 
 /* Design 2: contemporary institutional / structured */
 .sheet.d2 .bar {
-  height: 18px; background: linear-gradient(90deg, #0b3d29 0%, #176a47 72%, #c3a36a 72%, #c3a36a 100%);
+  height: 18px; background: linear-gradient(90deg, #0b3d29 0%, #176a47 72%, #6fae8c 72%, #6fae8c 100%);
 }
 .sheet.d2 .edge {
   left: 35px; top: 35px; right: 35px; bottom: 35px;
@@ -94,8 +94,8 @@
 .sheet.d2 .d2-title h4 {
   color: #153d2d; font: 700 27px/1.25 var(--ui); letter-spacing: .075em;
 }
-.sheet.d2 .d2-title i { margin: 12px 0 0; width: 48px; background: #b99a60; height: 3px; }
-.sheet.d2 .d2-exam { color: #8b6b37; letter-spacing: .1em; }
+.sheet.d2 .d2-title i { margin: 12px 0 0; width: 48px; background: #4f9273; height: 3px; }
+.sheet.d2 .d2-exam { color: #176344; letter-spacing: .1em; }
 .sheet.d2 .d2-info {
   border-top: 1.5px solid #176a47; background: #fbfcfb;
 }
@@ -106,7 +106,7 @@
 .sheet.d2 .d2-line .lbl { color: #68796f; letter-spacing: .1em; }
 .sheet.d2 .d2-line .val { color: #1c3528; font-weight: 600; }
 .sheet.d2 h5 {
-  color: #155239; border-bottom: 0; border-left: 3px solid #b99a60;
+  color: #155239; border-bottom: 0; border-left: 3px solid #4f9273;
   background: #f1f6f2; padding: 9px 12px; margin-bottom: 13px;
   letter-spacing: .12em; font-size: 11px;
 }
@@ -124,12 +124,12 @@
 .sheet.d2 .d2-group tbody tr:nth-child(even) { background: #f3f7f4; }
 .sheet.d2 .d2-foot .lbl { color: #68796f; letter-spacing: .12em; }
 .sheet.d2 .d2-foot .val {
-  color: #174b34; border-bottom: 1px solid #b99a60; padding: 0 12px 5px;
+  color: #174b34; border-bottom: 1px solid #4f9273; padding: 0 12px 5px;
 }
 .sheet.d2 .idx th { background: #164d36; color: #fff; border-top: 0; }
 .sheet.d2 .idx td { border-top: 1px solid #e1e9e3; }
 .sheet.d2 .idx tbody tr:nth-child(even) { background: #f3f7f4; }
-.sheet.d2 .idx td.n { color: #a17d40; }
+.sheet.d2 .idx td.n { color: #2f7a57; }
 
 /* Search-engine information remains present, but is readable on the dark green page. */
 .seo-content { color: #f2fbf5; }
@@ -470,14 +470,14 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
   --brand: #0b3d2a;
   --deep: #082f22;
 }
-/* Design 1 — timeless editorial, restrained emerald and champagne */
+/* Design 1 — timeless editorial, restrained emerald and sage */
 .sheet:not(.d2) {
   background: linear-gradient(180deg, #fff 0%, #fff 72%, #fcfdfb 100%);
 }
 .sheet:not(.d2) .wash {
   background:
     radial-gradient(ellipse at 50% 3%, rgba(23,99,68,.09), transparent 34%),
-    radial-gradient(ellipse at 100% 100%, rgba(191,161,105,.10), transparent 32%),
+    radial-gradient(ellipse at 100% 100%, rgba(63,138,102,.10), transparent 32%),
     linear-gradient(135deg, rgba(23,99,68,.025), transparent 46%);
 }
 .sheet:not(.d2) .frame {
@@ -486,14 +486,14 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 }
 .sheet:not(.d2) .frame2 {
   left: 37px; right: 37px; top: 37px; bottom: 37px;
-  border: 1px solid #c7ad7c;
+  border: 1px solid #6fae8c;
 }
 .sheet:not(.d2) .content { padding: 78px 76px 68px; }
 .sheet:not(.d2) .s-head { position: relative; padding-bottom: 20px; }
 .sheet:not(.d2) .s-head::before,
 .sheet:not(.d2) .s-head::after {
   content: ""; position: absolute; top: -28px; width: 42px; height: 42px;
-  border-color: #c7ad7c; border-style: solid; opacity: .9;
+  border-color: #6fae8c; border-style: solid; opacity: .9;
 }
 .sheet:not(.d2) .s-head::before { left: -14px; border-width: 1px 0 0 1px; }
 .sheet:not(.d2) .s-head::after { right: -14px; border-width: 1px 1px 0 0; }
@@ -503,15 +503,15 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 .sheet:not(.d2) .s-dept {
   margin-top: 8px; color: #64766b; font-size: 14px; letter-spacing: .13em;
 }
-.sheet:not(.d2) .s-rule { width: 220px; margin-top: 20px; background: #c7ad7c; }
-.sheet:not(.d2) .s-rule i { width: 8px; height: 8px; background: #c7ad7c; }
+.sheet:not(.d2) .s-rule { width: 220px; margin-top: 20px; background: #6fae8c; }
+.sheet:not(.d2) .s-rule i { width: 8px; height: 8px; background: #6fae8c; }
 .sheet:not(.d2) .s-title { padding: 12px 0 18px; }
 .sheet:not(.d2) .s-assign {
   color: #173e2d; font-size: 37px; line-height: 1.22; letter-spacing: .07em;
 }
 .sheet:not(.d2) .s-exam {
-  margin-top: 18px; padding: 8px 25px; border: 1px solid #b89a63;
-  background: #fbf8f1; color: #826638; border-radius: 2px;
+  margin-top: 18px; padding: 8px 25px; border: 1px solid #4f9273;
+  background: #f1f8f4; color: #176344; border-radius: 2px;
   letter-spacing: .16em;
 }
 .sheet:not(.d2) .s-info {
@@ -537,18 +537,18 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 .sheet:not(.d2) .card .body { padding: 17px 18px 19px; background: #fcfdfb; }
 .sheet:not(.d2) .card .val { color: #20372a; }
 .sheet:not(.d2) .s-foot { padding-top: 12px; }
-.sheet:not(.d2) .s-foot .val { color: #174d38; border-bottom: 1px solid #c7ad7c; }
+.sheet:not(.d2) .s-foot .val { color: #174d38; border-bottom: 1px solid #6fae8c; }
 .sheet:not(.d2) .idx { border: 1px solid #d0dbd2; }
 .sheet:not(.d2) .idx th { background: #174d38; padding: 13px 10px; letter-spacing: .09em; }
 .sheet:not(.d2) .idx td { border-color: #e3e9e4; }
 .sheet:not(.d2) .idx tbody tr:nth-child(even) { background: #f6f9f6; }
-.sheet:not(.d2) .idx td.n { color: #a1814c; }
+.sheet:not(.d2) .idx td.n { color: #2f7a57; }
 
 /* Design 2 — contemporary international institution, asymmetric grid */
 .sheet.d2 { background: #fff; }
 .sheet.d2 .bar {
   height: 16px;
-  background: linear-gradient(90deg, #103f2d 0%, #237451 76%, #c8ad7a 76%, #c8ad7a 100%);
+  background: linear-gradient(90deg, #103f2d 0%, #237451 76%, #6fae8c 76%, #6fae8c 100%);
 }
 .sheet.d2 .edge {
   left: 34px; right: 34px; top: 34px; bottom: 34px;
@@ -561,7 +561,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 }
 .sheet.d2 .d2-head::after {
   content: ""; position: absolute; right: 0; bottom: -1px;
-  width: 76px; height: 2px; background: #c8ad7a;
+  width: 76px; height: 2px; background: #6fae8c;
 }
 .sheet.d2 .d2-logo { text-align: left; margin-bottom: 12px; }
 .sheet.d2 .d2-uni { color: #123f2e; font-size: 21px; letter-spacing: .045em; }
@@ -574,8 +574,8 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 .sheet.d2 .d2-title h4 {
   color: #163e2d; font-size: 30px; line-height: 1.2; letter-spacing: .055em;
 }
-.sheet.d2 .d2-title i { margin: 14px 0 0; width: 54px; height: 3px; background: #c1a36e; }
-.sheet.d2 .d2-exam { color: #8b6d3e; letter-spacing: .12em; }
+.sheet.d2 .d2-title i { margin: 14px 0 0; width: 54px; height: 3px; background: #6fae8c; }
+.sheet.d2 .d2-exam { color: #176344; letter-spacing: .12em; }
 .sheet.d2 .d2-info { border-top: 1.5px solid #237451; background: #fff; }
 .sheet.d2 .d2-line { padding: 12px 13px; border-bottom: 1px solid #e7ede8; }
 .sheet.d2 .d2-line:nth-child(even) { background: #f7faf7; }
@@ -585,7 +585,7 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 .sheet.d2 .d2-line .val,
 .sheet.d2 .d2-people .val { color: #20382b; }
 .sheet.d2 h5 {
-  color: #174d38; border: 0; border-left: 3px solid #c1a36e;
+  color: #174d38; border: 0; border-left: 3px solid #6fae8c;
   background: #f3f7f4; padding: 10px 13px; margin-bottom: 14px;
   font-size: 11px; letter-spacing: .12em;
 }
@@ -599,11 +599,11 @@ input[type=text]:focus, input[type=date]:focus { border-color: #14663f; box-shad
 }
 .sheet.d2 .d2-group td { border-top: 1px solid #e4ebe5; padding: 5px 8px; }
 .sheet.d2 .d2-group tbody tr:nth-child(even) { background: #f6f9f6; }
-.sheet.d2 .d2-foot .val { color: #174d38; border-bottom: 1px solid #c1a36e; }
+.sheet.d2 .d2-foot .val { color: #174d38; border-bottom: 1px solid #6fae8c; }
 .sheet.d2 .idx th { background: #174d38; color: #fff; border-top: 0; }
 .sheet.d2 .idx td { border-top: 1px solid #e4ebe5; }
 .sheet.d2 .idx tbody tr:nth-child(even) { background: #f6f9f6; }
-.sheet.d2 .idx td.n { color: #a1814c; }
+.sheet.d2 .idx td.n { color: #2f7a57; }
 
 /* App surface: premium but restrained, accessible contrast and no fixed institution branding */
 .form { border-color: rgba(255,255,255,.7); box-shadow: 0 18px 48px rgba(0,0,0,.24); }
@@ -656,14 +656,14 @@ body.signed #welcome { display: none; }
 .w-nav b { font: 700 18px/1.2 var(--serif); letter-spacing: .08em; }
 .w-links { display: flex; gap: 8px; flex-wrap: wrap; }
 .w-btn { cursor: pointer; font: 600 15px/1 var(--sans); padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(196,241,218,.4); background: transparent; color: #fff; }
-.w-btn.gold { background: #e3c680; border-color: #e3c680; color: #1c2a20; }
+.w-btn.gold { background: #8fe0ac; border-color: #8fe0ac; color: #1c2a20; }
 .w-hero { text-align: center; padding: 64px 0 40px; }
 .w-hero h1 { margin: 0 0 14px; font: 700 clamp(30px, 6vw, 56px)/1.15 var(--serif); }
-.w-hero h1 span { color: #e3c680; }
+.w-hero h1 span { color: #8fe0ac; }
 .w-hero p { margin: 0 auto 28px; max-width: 54ch; color: #cbe8d8; }
 .w-hero .w-links { justify-content: center; }
 .w-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
-.w-card { cursor: pointer; text-align: left; font: inherit; color: #fff; padding: 20px; border-radius: 40px 40px 14px 14px; border: 1px solid rgba(227,198,128,.45); background: rgba(255,255,255,.07); }
+.w-card { cursor: pointer; text-align: left; font: inherit; color: #fff; padding: 20px; border-radius: 40px 40px 14px 14px; border: 1px solid rgba(143,224,172,.45); background: rgba(255,255,255,.07); }
 .w-card strong { display: block; font: 700 19px/1.3 var(--serif); margin-bottom: 6px; }
 .w-card small { color: #b9dcc9; font-size: 14px; }
 #login { border: 0; border-radius: 22px; padding: 28px; width: min(380px, 92vw); font-family: var(--sans); color: #14201a; }
@@ -685,25 +685,25 @@ body.signed #welcome { display: none; }
   .form input { min-width: 0; max-width: 100%; }
   .desk { padding: 4px !important; }
 }
-/* ---------- Designation-3: arch and gold ---------- */
-.sheet.d3 { background: #fffdf8; }
+/* ---------- Designation-3: arch and green ---------- */
+.sheet.d3 { background: #fbfefc; }
 .sheet.d3 .bar { display: none; }
-.sheet.d3 .edge { left: 24px; right: 24px; top: 24px; bottom: 24px; border: 4px double #b8975a; }
+.sheet.d3 .edge { left: 24px; right: 24px; top: 24px; bottom: 24px; border: 4px double #3f8a66; }
 .sheet.d3 .content { padding: 44px 62px 66px; }
-.sheet.d3 .d2-head { text-align: center; background: #123c33; border: 0; border-bottom: 5px solid #d4b26a; border-radius: 90px 90px 12px 12px; padding: 18px 26px 14px; }
+.sheet.d3 .d2-head { text-align: center; background: #123c33; border: 0; border-bottom: 5px solid #4f9a76; border-radius: 90px 90px 12px 12px; padding: 18px 26px 14px; }
 .sheet.d3 .d2-head::after { display: none; }
 .sheet.d3 .d2-head .d2-logo { text-align: center; margin: 0 auto 10px; }
 .sheet.d3 .d2-head .d2-logo img { background: #fff; border-radius: 14px; }
 .sheet.d3 .d2-head .d2-uni { color: #fff; }
-.sheet.d3 .d2-head .d2-dept { color: #e8d7ac; }
-.sheet.d3 .d2-title { text-align: center; background: transparent; border: 0; border-top: 1px solid #b8975a; border-bottom: 1px solid #b8975a; padding: 12px 0; margin: 0; }
+.sheet.d3 .d2-head .d2-dept { color: #c4e6d4; }
+.sheet.d3 .d2-title { text-align: center; background: transparent; border: 0; border-top: 1px solid #3f8a66; border-bottom: 1px solid #3f8a66; padding: 12px 0; margin: 0; }
 .sheet.d3 .d2-title h4 { text-align: center; color: #123c33; }
 .sheet.d3 .d2-title i { display: none; }
 .sheet.d3 .d2-info { border: 1.5px solid #123c33; border-radius: 18px; padding: 4px 16px; }
 .sheet.d3 .d2-info .d2-line:last-child { border-bottom: 0; }
-.sheet.d3 h5 { background: #123c33; color: #f3e3b5; border: 0; border-radius: 999px; text-align: center; padding: 8px 12px; }
-.sheet.d3 .d2-foot .val { border-bottom: 2px solid #b8975a; }
-.sheet.d3 .idx th, .sheet.d3 .d2-group th { background: #f3ead2; color: #123c33; }
+.sheet.d3 h5 { background: #123c33; color: #d9f5e6; border: 0; border-radius: 999px; text-align: center; padding: 8px 12px; }
+.sheet.d3 .d2-foot .val { border-bottom: 2px solid #3f8a66; }
+.sheet.d3 .idx th, .sheet.d3 .d2-group th { background: #e3f1e9; color: #123c33; }
 .sheet.d3.compact .content { padding-top: 38px; }
 .sheet.d3.compact .d2-head { padding: 10px 20px 8px; border-radius: 60px 60px 10px 10px; }
 .sheet.d3.compact .d2-title { padding: 6px 0; }
@@ -743,7 +743,7 @@ body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, t
   <header class="w-hero">
     <div class="w-name">M.A.ABIR'S MASTERFRAME</div>
     <h1>Your cover page,<br><span>framed properly.</span></h1>
-    <p>Assignment, lab report, index and project covers on a clean A4 page. Sign in with your Gmail to start.</p>
+    <p>Assignment, lab report, index and project covers on a clean A4 page. Sign in with your email to start.</p>
     <div class="w-links"><button type="button" class="w-btn gold" data-go="assignment">Create Cover Page</button>
     <button type="button" class="w-btn" id="wSee">See document types</button></div>
   </header>
@@ -754,13 +754,13 @@ body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, t
     <button type="button" class="w-card" data-go="projectLab"><strong>Project Report</strong><small>Create a cover</small></button>
     <button type="button" class="w-card" data-go="proposal"><strong>Proposal</strong><small>Create a cover</small></button>
   </div>
-  <p id="wSteps" style="text-align:center;color:#cbe8d8;margin-top:32px">1. Login with Gmail &nbsp; 2. Fill in the form &nbsp; 3. Download PDF</p>
+  <p id="wSteps" style="text-align:center;color:#cbe8d8;margin-top:32px">1. Login with email &nbsp; 2. Fill in the form &nbsp; 3. Download PDF</p>
 </div>
 <dialog id="login" aria-labelledby="loginTitle">
-  <h2 id="loginTitle">Login with Gmail</h2>
-  <p>Only @gmail.com accounts can create cover pages.</p>
+  <h2 id="loginTitle">Login with Email</h2>
+  <p>Use your real email to create cover pages.</p>
   <div id="gBtn"></div>
-  <form id="mailForm" novalidate><input id="mail" type="email" placeholder="yourname@gmail.com" aria-label="Gmail address" autocomplete="email"><button class="w-btn">Continue</button></form>
+  <form id="mailForm" novalidate><input id="mail" type="email" placeholder="yourname@example.com" aria-label="Email address" autocomplete="email"><button class="w-btn">Continue</button></form>
   <div id="loginErr" role="alert"></div>
   <button type="button" class="w-btn plain" id="loginClose">Cancel</button>
 </dialog>
@@ -1437,7 +1437,22 @@ body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, t
   var GOOGLE_CLIENT_ID = '';
   var K = 'masterframe-user', pending = '';
   function $(i) { return document.getElementById(i); }
-  function ok(m) { return /^[a-z0-9.+]+@gmail\.com$/i.test(m || ''); }
+  function ok(m) { m = String(m || '').toLowerCase();
+    if (m.length > 254 || !/^[a-z0-9._%+-]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(m)) return false;
+    var user = m.split('@')[0], host = m.split('@')[1];
+    if (/^\.|\.$|\.\./.test(user)) return false;
+    if (/^(test|fake|abc|abcd|asdf|qwerty|demo|example|user|email|mail|admin|xyz)\d*$|^(.)\2+$|^\d{1,5}$/.test(user)) return false;
+    if (/^(example\.(com|net|org)|test\.com|fake\.com|mailinator\.com|yopmail\.com|tempmail\.com|temp-mail\.org|10minutemail\.com|guerrillamail\.com|sharklasers\.com|trashmail\.com|getnada\.com|dispostable\.com|maildrop\.cc|throwawaymail\.com)$/.test(host)) return false;
+    if (/^(gmial|gmai|gmal|gamil|gnail)\.com$|^gmail\.(co|con|cm)$/.test(host)) return false;
+    if (host === 'gmail.com' && !/^[a-z0-9.]{6,30}(\+[a-z0-9._-]+)?$/.test(user)) return false;
+    return true;
+  }
+  /* does the domain really receive mail? */
+  function hasMail(host) {
+    return fetch('https://dns.google/resolve?type=MX&name=' + encodeURIComponent(host))
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { return d.Status === 0 && (d.Answer || []).some(function (a) { return a.type === 15 && !/ \.$/.test(a.data); }); });
+  }
   function enter(m) {
     try { localStorage.setItem(K, m); } catch (e) {}
     $('whoMail').textContent = m;
@@ -1457,7 +1472,13 @@ body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, t
   $('mailForm').onsubmit = function (e) {
     e.preventDefault();
     var m = $('mail').value.trim().toLowerCase();
-    if (ok(m)) enter(m); else $('loginErr').textContent = 'Enter a valid @gmail.com address.';
+    var err = $('loginErr');
+    if (!ok(m)) { err.textContent = 'This email looks fake or mistyped. Enter your real email.'; return; }
+    err.textContent = 'Checking…';
+    hasMail(m.split('@')[1]).then(function (yes) {
+      if (!$('login').open) return;
+      if (yes) enter(m); else err.textContent = 'This email domain does not receive mail.';
+    }).catch(function () { err.textContent = 'Could not check the email. Check your internet and try again.'; });
   };
   $('logout').onclick = function () {
     try { localStorage.removeItem(K); } catch (e) {}
@@ -1470,7 +1491,7 @@ body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, t
     s.onload = function () {
       google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: function (r) {
         var d = JSON.parse(atob(r.credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-        if (d.email_verified && ok(d.email)) enter(d.email); else $('loginErr').textContent = 'Please use a Gmail account.';
+        if (d.email_verified && ok(d.email)) enter(d.email); else $('loginErr').textContent = 'This email could not be verified.';
       } });
       google.accounts.id.renderButton($('gBtn'), { theme: 'outline', size: 'large' });
     };
