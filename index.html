@@ -1503,5 +1503,113 @@ body:not(.signed) { background: radial-gradient(900px 600px at 0% 0%, #2fbf71, t
   if (ok(saved)) enter(saved);
 })();
 </script>
+<style>
+.f { position: relative; }
+.ac-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 50; margin: 2px 0 0; padding: 4px; list-style: none; max-height: 260px; overflow-y: auto; background: #fff; border: 1px solid #9fcbb2; border-radius: 10px; box-shadow: 0 12px 28px rgba(0,0,0,.22); }
+.ac-list li { padding: 8px 10px; border-radius: 7px; cursor: pointer; font: 500 14px/1.3 var(--ui); color: #14201a; }
+.ac-list li small { display: block; margin-top: 2px; font: 400 12px/1.2 var(--sans); color: #55675d; }
+.ac-list li.on, .ac-list li:hover { background: #e3f4eb; }
+</style>
+<script>
+/* ===== MASTERFRAME suggestions (Bangladesh): institutions, departments, courses ===== */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9ঀ-৿ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function ls(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function fire(el) { el.dispatchEvent(new Event('input', { bubbles: true })); }
+  function match(list, q, key, max) {
+    var nq = norm(q); if (!nq) return list.slice(0, max);
+    var a = [], b = [];
+    list.forEach(function (it) { var t = norm(key(it)), i = t.indexOf(nq); if (i === 0 || t.indexOf(' ' + nq) >= 0) a.push(it); else if (i > 0) b.push(it); });
+    return a.concat(b).slice(0, max);
+  }
+  function attach(input, source) {
+    var ul = document.createElement('ul'); ul.className = 'ac-list'; ul.hidden = true; ul.setAttribute('role', 'listbox');
+    input.parentNode.appendChild(ul); input.setAttribute('autocomplete', 'off');
+    var items = [], idx = -1, seq = 0;
+    function close() { ul.hidden = true; idx = -1; }
+    function paint() {
+      ul.innerHTML = '';
+      items.forEach(function (it, i) {
+        var li = document.createElement('li'); li.textContent = it.label; if (i === idx) li.className = 'on';
+        if (it.sub) { var s = document.createElement('small'); s.textContent = it.sub; li.appendChild(s); }
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); input.value = it.label; fire(input); close(); });
+        ul.appendChild(li);
+      });
+      ul.hidden = !items.length;
+    }
+    function run() { var my = ++seq; Promise.resolve(source(input.value)).then(function (r) { if (my !== seq) return; items = r || []; idx = -1; paint(); }).catch(function () {}); }
+    input.addEventListener('input', run); input.addEventListener('focus', run);
+    input.addEventListener('blur', function () { setTimeout(close, 120); });
+    input.addEventListener('keydown', function (e) {
+      if (ul.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); idx = Math.min(items.length - 1, idx + 1); paint(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); idx = Math.max(0, idx - 1); paint(); }
+      else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); input.value = items[idx].label; fire(input); close(); }
+      else if (e.key === 'Escape') close();
+    });
+  }
+
+  /* ---------- Bangladesh institutions ---------- */
+  var PUBLIC_UNI = ['University of Dhaka', 'Rajshahi University', 'University of Chittagong', 'Jahangirnagar University', 'Islamic University, Kushtia', 'Khulna University', 'Bangladesh University of Engineering and Technology (BUET)', 'Bangladesh Agricultural University', 'Shahjalal University of Science and Technology (SUST)', 'Bangabandhu Sheikh Mujibur Rahman Agricultural University', 'Rajshahi University of Engineering and Technology (RUET)', 'Chittagong University of Engineering and Technology (CUET)', 'Khulna University of Engineering and Technology (KUET)', 'Dhaka University of Engineering and Technology (DUET)', 'Sher-e-Bangla Agricultural University', 'Chittagong Veterinary and Animal Sciences University', 'Sylhet Agricultural University', 'Hajee Mohammad Danesh Science and Technology University', 'Patuakhali Science and Technology University', 'Mawlana Bhashani Science and Technology University', 'Jatiya Kabi Kazi Nazrul Islam University', 'Jagannath University', 'Comilla University', 'Begum Rokeya University, Rangpur', 'Bangabandhu Sheikh Mujibur Rahman Science and Technology University', 'Noakhali Science and Technology University', 'Jessore University of Science and Technology', 'Pabna University of Science and Technology', 'University of Barishal', 'Rabindra University, Bangladesh', 'Islamic Arabic University', 'Bangladesh University of Professionals (BUP)', 'Bangladesh University of Textiles', 'Bangabandhu Sheikh Mujib Medical University', 'Rajshahi Medical University', 'Chittagong Medical University', 'Khulna Agricultural University', 'Bangladesh Open University', 'National University, Bangladesh', 'Bangladesh Maritime University', 'Aviation and Aerospace University, Bangladesh', 'Sheikh Hasina University', 'Gopalganj Science and Technology University', 'Chandpur Science and Technology University', 'Netrokona University', 'Kurigram Agricultural University', 'Jamalpur Science and Technology University', 'Sunamganj Science and Technology University', 'Rangamati Science and Technology University', 'Bangabandhu Sheikh Mujibur Rahman Digital University', 'Islamic University of Technology (IUT)', 'Khulna University of Engineering and Technology', 'Hajee Mohammad Danesh Science and Technology University, Dinajpur', 'Pundra University of Science and Technology', 'Bangabandhu Sheikh Mujibur Rahman Maritime University'];
+  var PRIVATE_UNI = ['International Islamic University Chittagong (IIUC)', 'North South University', 'BRAC University', 'Independent University, Bangladesh (IUB)', 'East West University', 'American International University-Bangladesh (AIUB)', 'Daffodil International University', 'University of Asia Pacific', 'Southeast University', 'United International University (UIU)', 'Ahsanullah University of Science and Technology (AUST)', 'Stamford University Bangladesh', 'Northern University Bangladesh', 'Dhaka International University', 'Bangladesh University of Business and Technology (BUBT)', 'University of Liberal Arts Bangladesh (ULAB)', 'Eastern University', 'Prime University', 'Manarat International University', 'City University', 'Green University of Bangladesh', 'Leading University', 'Metropolitan University', 'Sylhet International University', 'Uttara University', 'World University of Bangladesh', 'Bangladesh Army University of Science and Technology', 'Premier University', 'University of Development Alternative (UODA)', 'State University of Bangladesh', 'Victoria University of Bangladesh', 'Atish Dipankar University of Science and Technology', 'Canadian University of Bangladesh', 'Primeasia University', 'Southern University Bangladesh', 'Asian University of Bangladesh', 'Central Women\'s University', 'Gono Bishwabidyalay', 'Ishakha International University', 'Presidency University', 'Royal University of Dhaka', 'Shanto-Mariam University of Creative Technology', 'Sonargaon University', 'Daffodil Institute of IT', 'University of Information Technology and Sciences (UITS)', 'Bangladesh Islami University', 'Fareast International University', 'Hamdard University Bangladesh', 'International University of Business Agriculture and Technology (IUBAT)', 'Khwaja Yunus Ali University', 'Millennium University', 'North Bengal International University', 'North East University Bangladesh', 'North Western University, Khulna', 'Northern University of Business and Technology Khulna', 'Pundra University of Science and Technology, Bogura', 'Rajshahi Science and Technology University', 'Ranada Prasad Shaha University', 'Times University Bangladesh', 'University of Creative Technology, Chittagong', 'University of Global Village (UGV)', 'University of South Asia', 'Varendra University', 'Z. H. Sikder University of Science and Technology', 'Asian University for Women', 'BGC Trust University Bangladesh', 'Chittagong Independent University (CIU)', 'Port City International University', 'Premier University, Chittagong', 'Southern University, Chittagong', 'Chattogram BGMEA University of Fashion and Technology', 'Cox\'s Bazar International University', 'European University of Bangladesh', 'Exim Bank Agricultural University Bangladesh', 'First Capital University of Bangladesh', 'German University Bangladesh', 'IBAIS University', 'International Standard University', 'Jatiya Kabi Kazi Nazrul Islam University', 'Notre Dame University Bangladesh', 'Rabindra Maitree University', 'Tagore University of Creative Technology', 'Britannia University', 'East Delta University', 'Feni University', 'Anwer Khan Modern University', 'Bangladesh Army International University of Science and Technology', 'University of Science and Technology Chittagong (USTC)', 'Ahsania Mission University of Science and Technology', 'Dhaka Residential Model College'].slice(0, -1);
+  var COLLEGES = ['Notre Dame College, Dhaka', 'Dhaka College', 'Dhaka City College', 'Holy Cross College', 'Government Titumir College', 'Eden Mohila College', 'Begum Badrunnesa Government Girls\' College', 'Government Bangla College', 'Government Science College, Dhaka', 'Rajuk Uttara Model College', 'Adamjee Cantonment College', 'Ideal College, Dhaka', 'Viqarunnisa Noon School and College', 'Dhaka Residential Model College', 'Mirpur Cantonment Public School and College', 'Bangladesh Navy College, Dhaka', 'Monipur High School and College', 'St. Joseph Higher Secondary School', 'Chittagong College', 'Government City College, Chittagong', 'Chittagong Cantonment Public College', 'Chittagong Cantonment Public School and College', 'Hazi Mohammad Mohsin College', 'Government Hazi Muhammad Mohsin College', 'Chittagong Collegiate School and College', 'Dr. Khastagir Government Girls\' High School', 'Chittagong Government Women College', 'Agrabad Mohila College', 'Pahartali Mohila College', 'Government Commerce College, Chittagong', 'Chittagong Government Model School and College', 'BAF Shaheen College, Chittagong', 'Sitakunda Degree College', 'Hathazari College', 'Rajshahi College', 'Rajshahi Cadet College', 'Government Madhabdi College', 'Carmichael College, Rangpur', 'Government Edward College, Pabna', 'Brojomohun College, Barishal', 'BM College, Barishal', 'Sylhet MC College', 'Murari Chand College', 'Government Azizul Haque College, Bogura', 'Government Brajalal College, Khulna', 'Khulna Public College', 'Cumilla Victoria Government College', 'Mymensingh Ananda Mohan College', 'Nasirabad College, Mymensingh', 'Faujdarhat Cadet College', 'Cadet College, Mirzapur', 'Cadet College, Jhenaidah', 'Cadet College, Rajshahi', 'Cadet College, Barishal', 'Cadet College, Pabna', 'Cadet College, Sylhet', 'Cadet College, Mymensingh', 'Cadet College, Feni', 'Cadet College, Joypurhat', 'Cadet College, Rangpur', 'Cadet College, Cox\'s Bazar', 'Cadet College, Satkhira', 'Cadet College, Bogura', 'Cadet College, Narail', 'Cadet College, Faridpur', 'Government Science College, Chittagong', 'Dhaka Commerce College', 'Government Shaheed Suhrawardy College', 'Kabi Nazrul Government College', 'Bangabandhu Government College', 'Tejgaon College', 'Tejgaon Government College', 'Dhaka Imperial College', 'Birshreshtha Munshi Abdur Rouf Public College', 'Ispahani Public School and College, Cumilla', 'Scholastica', 'Maple Leaf International School', 'International School Dhaka', 'Chittagong Grammar School', 'Chittagong Ideal School and College', 'IIUC Dhaka Campus School', 'Chattogram Zilla School', 'Chittagong Collegiate School', 'Government Muslim High School, Chittagong', 'Chittagong Government High School', 'Dhaka Collegiate School', 'Govt. Laboratory High School, Dhaka', 'Armanitola Government High School', 'Pogose Laboratory School', 'Ideal School and College, Motijheel', 'Government Laboratory School and College', 'Motijheel Model School and College', 'Shaheed Bir Uttam Lt. Anwar Girls\' College', 'Rajshahi Collegiate School', 'Sylhet Government Pilot High School', 'Barishal Zilla School', 'Rangpur Zilla School'];
+  var uniList = [];
+  PUBLIC_UNI.forEach(function (n) { uniList.push({ n: n, t: 'Public university' }); });
+  PRIVATE_UNI.forEach(function (n) { uniList.push({ n: n, t: 'University' }); });
+  COLLEGES.forEach(function (n) { uniList.push({ n: n, t: 'College / School' }); });
+  var cache = {};
+  function webBD(q) {
+    var nq = norm(q);
+    if (nq.length < 3) return Promise.resolve([]);
+    if (cache[nq]) return Promise.resolve(cache[nq]);
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+    return fetch('https://universities.hipolabs.com/search?country=Bangladesh&name=' + encodeURIComponent(q), ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (a) { clearTimeout(t); var o = a.map(function (u) { return u.name; }); cache[nq] = o; return o; })
+      .catch(function () { return []; });
+  }
+  var mine = ls('mf-bd-inst', []);
+  attach($('i-uniName'), function (q) {
+    var all = mine.map(function (n) { return { n: n, t: 'Saved by you' }; }).concat(uniList);
+    var out = match(all, q, function (x) { return x.n; }, 25).map(function (x) { return { label: x.n, sub: x.t }; });
+    return webBD(q).then(function (web) {
+      var seen = {}; out.forEach(function (x) { seen[norm(x.label)] = 1; });
+      web.forEach(function (n) { if (!seen[norm(n)]) { seen[norm(n)] = 1; out.push({ label: n, sub: 'University' }); } });
+      return out.slice(0, 40);
+    });
+  });
+  $('i-uniName').addEventListener('change', function () {
+    var v = $('i-uniName').value.trim(), k = norm(v);
+    if (v.length > 2 && !uniList.some(function (x) { return norm(x.n) === k; }) && mine.indexOf(v) < 0) { mine.unshift(v); lsSet('mf-bd-inst', mine.slice(0, 200)); }
+  });
+
+  /* ---------- departments ---------- */
+  var DEPTS = ['Computer Science and Engineering', 'Software Engineering', 'Information and Communication Technology', 'Information Technology', 'Electrical and Electronic Engineering', 'Electronic and Telecommunication Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Chemical Engineering', 'Industrial and Production Engineering', 'Materials and Metallurgical Engineering', 'Water Resources Engineering', 'Petroleum and Mining Engineering', 'Naval Architecture and Marine Engineering', 'Architecture', 'Urban and Regional Planning', 'Textile Engineering', 'Biomedical Engineering', 'Mathematics', 'Applied Mathematics', 'Statistics', 'Applied Statistics', 'Physics', 'Applied Physics, Electronics and Communication Engineering', 'Chemistry', 'Applied Chemistry and Chemical Engineering', 'Biochemistry and Molecular Biology', 'Biotechnology and Genetic Engineering', 'Microbiology', 'Botany', 'Zoology', 'Geology', 'Geography and Environment', 'Oceanography', 'Soil, Water and Environment', 'Environmental Science', 'Agronomy', 'Horticulture', 'Fisheries', 'Crop Science', 'Animal Husbandry', 'Veterinary Medicine', 'Food Technology and Engineering', 'Food and Nutrition', 'Pharmacy', 'Clinical Pharmacy and Pharmacology', 'Public Health', 'Nursing', 'Psychology', 'Clinical Psychology', 'Sociology', 'Anthropology', 'Social Work', 'Political Science', 'Public Administration', 'International Relations', 'Economics', 'Development Studies', 'History', 'Philosophy', 'Islamic History and Culture', 'Islamic Studies', 'Dawah and Islamic Studies', 'Al-Quran and Islamic Studies', 'Al-Hadith and Islamic Studies', 'Al-Fiqh and Legal Studies', 'Arabic', 'Arabic Language and Literature', 'Bangla', 'English', 'English Language and Literature', 'Linguistics', 'Persian Language and Literature', 'Urdu', 'Sanskrit', 'Pali and Buddhist Studies', 'Theatre and Performance Studies', 'Music', 'Dance', 'Fine Arts', 'Drawing and Painting', 'Printmaking', 'Graphic Design', 'Journalism and Media Studies', 'Mass Communication and Journalism', 'Television, Film and Photography', 'Information Science and Library Management', 'Education', 'Institute of Education and Research', 'Physical Education and Sports Science', 'Accounting and Information Systems', 'Accounting', 'Management', 'Marketing', 'Finance', 'Banking and Insurance', 'Human Resource Management', 'Business Administration', 'Management Studies', 'Tourism and Hospitality Management', 'Law', 'Law and Justice', 'Criminology and Police Science', 'Disaster Management', 'Peace and Conflict Studies', 'Women and Gender Studies', 'Educational Administration', 'Robotics and Mechatronics Engineering', 'Data Science', 'Cyber Security'];
+  var myDepts = ls('mf-bd-depts', []);
+  function withPrefix(d) { return /^(department|institute)/i.test(d) ? d : 'Department of ' + d; }
+  attach($('i-deptName'), function (q) { return match(myDepts.concat(DEPTS), q, function (x) { return x; }, 40).map(function (d) { return { label: withPrefix(d) }; }); });
+  ['i-toDept'].forEach(function (id) { attach($(id), function (q) { return match(myDepts.concat(DEPTS), q, function (x) { return x; }, 40).map(function (d) { return { label: withPrefix(d) }; }); }); });
+  attach($('i-dept'), function (q) { return match(myDepts.concat(DEPTS), q, function (x) { return x; }, 40).map(function (d) { return { label: d }; }); });
+  ['i-deptName', 'i-toDept', 'i-dept'].forEach(function (id) {
+    $(id).addEventListener('change', function () {
+      var v = $(id).value.replace(/^department of\s+/i, '').trim();
+      if (v.length > 2 && DEPTS.indexOf(v) < 0 && myDepts.indexOf(v) < 0) { myDepts.unshift(v); lsSet('mf-bd-depts', myDepts.slice(0, 200)); }
+    });
+  });
+
+  /* ---------- courses taught in Bangladesh (names only, no codes) ---------- */
+  var COURSES = ['Introduction to Computer Science', 'Structured Programming Language', 'Object Oriented Programming', 'Data Structures', 'Algorithms', 'Discrete Mathematics', 'Digital Logic Design', 'Computer Organization and Architecture', 'Microprocessor and Assembly Language', 'Operating Systems', 'Database Management Systems', 'Computer Networks', 'Software Engineering', 'Theory of Computation', 'Compiler Design', 'Artificial Intelligence', 'Machine Learning', 'Computer Graphics', 'Web Engineering', 'Mobile Application Development', 'Information Security', 'Cloud Computing', 'Numerical Methods', 'System Analysis and Design', 'Data Mining', 'Natural Language Processing', 'Computer Vision', 'Internet of Things', 'Digital Image Processing', 'Data Communication', 'Computer Peripherals and Interfacing', 'Engineering Ethics', 'Differential Calculus and Coordinate Geometry', 'Integral Calculus and Differential Equations', 'Linear Algebra', 'Complex Variables', 'Probability and Statistics', 'Engineering Mathematics', 'Physics I (Mechanics, Waves and Heat)', 'Physics II (Electricity, Magnetism and Optics)', 'Modern Physics', 'Chemistry I', 'Organic Chemistry', 'Physical Chemistry', 'Basic Electrical Engineering', 'Electrical Circuits', 'Electronics', 'Signals and Systems', 'Digital Signal Processing', 'Control Systems', 'Power Systems', 'Communication Engineering', 'Engineering Mechanics', 'Thermodynamics', 'Fluid Mechanics', 'Heat Transfer', 'Machine Design', 'Engineering Drawing', 'Strength of Materials', 'Structural Analysis', 'Surveying', 'Geotechnical Engineering', 'Introduction to Business', 'Principles of Management', 'Principles of Marketing', 'Financial Accounting', 'Managerial Accounting', 'Corporate Finance', 'Business Statistics', 'Business Communication', 'Organizational Behavior', 'Human Resource Management', 'Operations Management', 'Business Law', 'Microeconomics', 'Macroeconomics', 'Econometrics', 'International Business', 'Strategic Management', 'Entrepreneurship Development', 'English Composition', 'English Language', 'Communicative English', 'Technical Writing and Communication', 'Introduction to Linguistics', 'English Literature', 'Bangla Language and Literature', 'Bangladesh Studies', 'History of the Emergence of Bangladesh', 'Bangladesh Studies: History and Culture', 'Liberation War of Bangladesh', 'Islamic Studies', 'Islamic Ethics and Moral Values', 'Tafsir', 'Ulum al-Quran', 'Hadith Studies', 'Usul al-Fiqh', 'Islamic Jurisprudence (Fiqh)', 'Aqidah and Islamic Theology', 'Seerah', 'Islamic Banking and Finance', 'Arabic Language', 'Arabic Grammar (Nahw and Sarf)', 'Introduction to Sociology', 'Introduction to Psychology', 'Introduction to Political Science', 'Introduction to Philosophy', 'Research Methodology', 'Environmental Science', 'Introduction to Biology', 'Genetics', 'Biochemistry', 'Microbiology', 'Anatomy', 'Physiology', 'Pharmacology', 'Pharmaceutics', 'Constitutional Law of Bangladesh', 'Criminal Law', 'Law of Contract', 'Jurisprudence', 'Project Management', 'Capstone Project', 'Thesis', 'Internship', 'Ethics and Culture', 'Emerging Technologies', 'Database Management Systems Lab', 'Data Structures Lab', 'Algorithms Lab', 'Operating Systems Lab', 'Computer Networks Lab', 'Physics Lab', 'Chemistry Lab', 'Electrical Circuits Lab', 'Digital Logic Design Lab', 'Microprocessor Lab', 'Software Engineering Lab', 'Web Engineering Lab', 'Object Oriented Programming Lab'];
+  var myCourses = ls('mf-bd-courses', []);
+  attach($('i-course'), function (q) { return match(myCourses.concat(COURSES), q, function (x) { return x; }, 40).map(function (c) { return { label: c }; }); });
+  $('i-course').addEventListener('change', function () {
+    var v = $('i-course').value.trim(), k = norm(v);
+    if (v.length > 2 && !COURSES.concat(myCourses).some(function (x) { return norm(x) === k; })) { myCourses.unshift(v); lsSet('mf-bd-courses', myCourses.slice(0, 300)); }
+  });
+})();
+</script>
+
 </body>
 </html>
